@@ -17,8 +17,9 @@ const CONVOY = [
   { k: 'freighter', f: 1, x: .62, y: .30, s: 1.25, v: .0080, a: -.10 }, { k: 'courier', f: 4, x: -.60, y: .115, s: 1.5, v: .0260, a: -.16 },
   { k: 'gunship', f: 2, x: -.52, y: .335, s: 1.35, v: .0120, a: -.12 }, { k: 'smuggler', f: 3, x: .40, y: .02, s: 1.05, v: .0210, a: -.16 }];
 
-function setup() {
-  R = create($('sky')); const A = build(); atlas = R.tex(A.canvas); FR = A.f; band = R.tex(milky());
+const boot = window.boot, beat = () => new Promise(f => setTimeout(f, 0));
+async function setup() {
+  R = await create($('sky'), (n, all) => boot?.step(.25 + .65 * n / all), [1]); await beat(); const A = build(); atlas = R.tex(A.canvas); FR = A.f; band = R.tex(milky());
   neb = R.nebula(11.7, [.05, .09, .20], [.03, .07, .15]);
   world = Object.assign(planet(1, rng(41), { fx: 'cities', pal: 0 }), { res: innerWidth > 900 ? 2048 : 1024, L: [-.93, -.37], spin: .0016, tilt: 1.15 }); world.tex = R.surface(world);
   addEventListener('resize', size); size();
@@ -55,12 +56,15 @@ function draw(t) {
     R.sprite(o.pic.tex, o.pic.f, x, y, o.w, o.w); if (o.k === 'flagship') R.flush();
     for (const [i, l] of o.m.lights.entries()) { const [a, b] = at(l), on = (t * .8 + i * .31 + o.x) % 1 < (l[3] === 'w' ? .08 : .5) ? .9 : .12, q = Math.max(3, s * .1), h = { r: [1, .14, .1], g: [.15, 1, .35], w: [1, 1, 1], a: [1, .6, .2] }[l[3]] || [.4, .8, 1]; R.sprite(atlas, FR.glow, a, b, q * 2.4, q * 2.4, 0, ...h, on * .8, 1); }
   }
-  R.flush(); if (!body.classList.contains('lit')) body.classList.add('lit');
+  R.flush(); if (!body.classList.contains('lit')) { body.classList.add('lit'); boot?.done(); setTimeout(warm, 900); }
 }
+// While the title is up, fetch the game's files and get the graphics card ready, so that starting is quick.
+let warmed = false; function warm() { if (warmed) return; warmed = true; for (const f of ['main', 'boot', 'platform', 'ports', 'gates', 'icons', 'missions', 'faces', 'globe', 'stats', 'trade', 'rules', 'corps']) { const l = document.createElement('link'); l.rel = f === 'boot' ? 'preload' : 'modulepreload'; if (f === 'boot') l.as = 'script'; l.href = `game/${f}.js`; document.head.append(l); } R.warm(); }
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; draw(clock); requestAnimationFrame(frame); }
 
-// Without WebGL 2 the title still works, and the game page explains what's missing.
-try { setup(); if (!still) requestAnimationFrame(n => { last = n; frame(n); }); window.__splash = { draw, stop: () => { frame = () => { }; } }; } catch (e) { console.warn(e); }
-
-$('go').addEventListener('click', e => { if (still || !R || e.ctrlKey || e.metaKey || e.shiftKey || leaving) return; e.preventDefault(); leaving = performance.now(); body.classList.add('away'); setTimeout(() => body.classList.add('dark'), 560); setTimeout(() => { location.href = $('go').href; }, 920); });
+$('go').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || leaving) return; e.preventDefault(); leaving = performance.now(); boot?.done(); body.classList.add('away'); const quick = still || !body.classList.contains('lit'); setTimeout(() => body.classList.add('dark'), quick ? 0 : 420); setTimeout(() => { location.href = $('go').href; }, quick ? 60 : 640); });
 addEventListener('pageshow', e => { if (e.persisted) { leaving = 0; body.classList.remove('away', 'dark'); } });
+
+// Without WebGL 2 the title still works, and the game page explains what's missing.
+try { await setup(); if (!still) requestAnimationFrame(n => { last = n; frame(n); }); window.__splash = { draw, stop: () => { frame = () => { }; } }; } catch (e) { console.warn(e); R = null; boot?.done(); }
+

@@ -20,6 +20,7 @@ Open http://localhost:8000/game/, edit a file, and reload. There's nothing to in
 | `models.js`, `fleets.js`, `ports.js`, `gates.js` | 3D models, all made in code |
 | `gl.js`, `sprites.js` | The WebGL renderer and its effects |
 | `globe.js` | The technology globe |
+| `boot.js` | The loading screen and its remarks. New ones are welcome. |
 
 ## Before you open a pull request
 

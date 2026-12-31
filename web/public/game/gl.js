@@ -1,20 +1,21 @@
 // Small WebGL2 renderer. Per frame: one starfield, one grid, one sun, a few planets, and every sprite in one or two batches.
-const NOISE = `
+// Loop lengths come from `lp` (7, 4, 6, 2) instead of being written in. Otherwise Windows unrolls every loop, and compiling took 17 seconds.
+const NOISE = `uniform ivec4 lp;
 float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
  return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),mix(mix(h13(i+vec3(0,0,1)),h13(i+vec3(1,0,1)),f.x),mix(h13(i+vec3(0,1,1)),h13(i+vec3(1,1,1)),f.x),f.y),f.z);}
 const mat3 M=mat3(0.,.8,.6,-.8,.36,-.48,-.6,-.48,.64);
-float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<7;i++){s+=a*vn(p);p=M*p*2.03+1.7;a*=.5;}return s;}
-float fb3(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=M*p*2.03+1.7;a*=.5;}return s/.94;}
-float rid(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*(1.-abs(vn(p)*2.-1.));p=M*p*2.07+2.1;a*=.5;}return s;}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<lp.x;i++){s+=a*vn(p);p=M*p*2.03+1.7;a*=.5;}return s;}
+float fb3(vec3 p){float a=.5,s=0.;for(int i=0;i<lp.y;i++){s+=a*vn(p);p=M*p*2.03+1.7;a*=.5;}return s/.94;}
+float rid(vec3 p){float a=.5,s=0.;for(int i=0;i<lp.z;i++){s+=a*(1.-abs(vn(p)*2.-1.));p=M*p*2.07+2.1;a*=.5;}return s;}
 vec3 sph(vec2 u){float a=u.x*6.28318,b=(u.y-.5)*3.14159;return vec3(cos(b)*sin(a),sin(b),cos(b)*cos(a));}`;
 const HEAD = `#version 300 es\nprecision highp float;precision highp int;`;
 const QUAD = `${HEAD}in vec2 a;out vec2 v;uniform vec4 box;uniform vec4 cam;void main(){v=a;vec2 w=box.xy+a*box.zw;gl_Position=vec4((w-cam.xy)*cam.zw*vec2(1,-1),0,1);}`;
 const FULL = `${HEAD}in vec2 a;out vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0,1);}`;
 
 // ---- one-time baking: surface colour in rgb, height (or lava mask) in alpha ----
-const BAKE = `${HEAD}in vec2 v;out vec4 o;uniform int type;uniform vec3 seed;uniform vec3 P[5];uniform vec4 k;${NOISE}
-float crater(vec3 d,float s,float e){vec3 p=d*s+seed,i=floor(p),f=fract(p);float r=0.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 c=vec3(x,y,z),q=c+vec3(h13(i+c),h13(i+c+7.),h13(i+c+13.))-f;float R=.18+.32*h13(i+c+21.),l=length(q)/R;if(h13(i+c+31.)<e&&l<1.35)r+=l<1.?mix(-.8,.55,smoothstep(.35,1.,l)):.55*(1.-smoothstep(1.,1.35,l));}return r;}
+const BAKE = type => `${HEAD}const int type=${type};in vec2 v;out vec4 o;uniform vec3 seed;uniform vec3 P[5];uniform vec4 k;${NOISE}
+float crater(vec3 d,float s,float e){vec3 p=d*s+seed,i=floor(p),f=fract(p);float r=0.;for(int x=-1;x<lp.w;x++)for(int y=-1;y<lp.w;y++)for(int z=-1;z<lp.w;z++){vec3 c=vec3(x,y,z),q=c+vec3(h13(i+c),h13(i+c+7.),h13(i+c+13.))-f;float R=.18+.32*h13(i+c+21.),l=length(q)/R;if(h13(i+c+31.)<e&&l<1.35)r+=l<1.?mix(-.8,.55,smoothstep(.35,1.,l)):.55*(1.-smoothstep(1.,1.35,l));}return r;}
 vec3 ramp(float t){t=clamp(t,0.,.9999)*4.;int i=int(t);return mix(P[i],P[i+1],smoothstep(0.,1.,fract(t)));}
 void main(){vec3 d=sph(v),c;float lat=abs(d.y),h=.5;vec3 w=vec3(fb3(d*1.7+seed),fb3(d*1.7+seed+9.),fb3(d*1.7+seed+17.))-.5;
 if(type==0){float f=fbm(d*3.+seed+w),r=rid(d*2.1+seed+w*1.8);float m=smoothstep(.70,.86,r)+.8*smoothstep(.60,.74,fbm(d*1.3+seed+4.))*smoothstep(.45,.7,f);h=clamp(m,0.,1.);c=mix(P[0],P[1],smoothstep(.3,.7,f))*(.55+.7*f);c+=crater(d,5.,.4)*.05;}
@@ -117,16 +118,20 @@ void main(){vec3 n=normalize(N),V=vec3(0,tl.y,tl.x);if(dot(n,V)<0.&&mat!=5)n=nor
  col+=vec3(.10,.16,.28)*pow(1.-nv,3.)*.5;col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);col=pow(clamp(col,0.,1.),vec3(1./1.9));o=vec4(col*dim,1.);}`;
 
 const ID3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-export function create(canvas) {
+// Compiles everything at once, in the background, and reports how far it has got. `kinds` are the planet types to have ready.
+export async function create(canvas, tell = () => { }, kinds = [0, 1, 2, 3, 4, 5, 6, 7]) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', desynchronized: true }); if (!gl) throw new Error('WebGL2 missing');
-  const prog = (vs, fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a.replace('[0]', '')] = gl.getUniformLocation(p, a); } return { p, u, a: n => gl.getAttribLocation(p, n) }; };
+  const PAR = gl.getExtension('KHR_parallel_shader_compile'), JOB = {}, BARE = ['star', 'line', 'rib', 'spr', 'mesh', 'sh'], rest = () => new Promise(f => setTimeout(f, 12));
+  const start = (k, vs, fs) => { const p = gl.createProgram(), H = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); return h; }); gl.linkProgram(p); JOB[k] = { p, H }; };
+  const finish = k => { const { p, H } = JOB[k]; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(k + ': ' + (gl.getProgramInfoLog(p) || H.map(h => gl.getShaderInfoLog(h)).join(' '))); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a.replace('[0]', '')] = gl.getUniformLocation(p, a); } PR[k] = { p, u, a: n => gl.getAttribLocation(p, n) }; if (u.lp) { gl.useProgram(p); gl.uniform4i(u.lp, 7, 4, 6, 2); } if (!BARE.includes(k)) PR[k].v = vao(() => { gl.bindBuffer(gl.ARRAY_BUFFER, quad); attr(PR[k].a('a'), 2); }); delete JOB[k]; };
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const vao = f => { const v = gl.createVertexArray(); gl.bindVertexArray(v); f(); gl.bindVertexArray(null); return v; }, attr = (l, n, s = 0, o = 0) => { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, s, o); };
-  const PR = {}; for (const [k, vs, fs] of [['bake', FULL, BAKE], ['sky', FULL, SKY], ['neb', FULL, NEB], ['planet', QUAD, PLANET], ['ring', QUAD, RING], ['sun', QUAD, SUN], ['aur', QUAD, AUR], ['bg', FULL, BG], ['star', STAR, STARF], ['line', LINE, LINEF], ['rib', RIB, RIBF], ['spr', SPR, SPRF], ['mesh', MESH, MESHF], ['sh', SHV, SHF]]) { PR[k] = prog(vs, fs); if (!['star', 'line', 'rib', 'spr', 'mesh', 'sh'].includes(k)) PR[k].v = vao(() => { gl.bindBuffer(gl.ARRAY_BUFFER, quad); attr(PR[k].a('a'), 2); }); }
+  const PR = {}; for (const [k, vs, fs] of [['sky', FULL, SKY], ['neb', FULL, NEB], ['planet', QUAD, PLANET], ['ring', QUAD, RING], ['sun', QUAD, SUN], ['aur', QUAD, AUR], ['bg', FULL, BG], ['star', STAR, STARF], ['line', LINE, LINEF], ['rib', RIB, RIBF], ['spr', SPR, SPRF], ['mesh', MESH, MESHF], ['sh', SHV, SHF]]) start(k, vs, fs); for (const t of kinds) start('bake' + t, FULL, BAKE(t));
+  { const all = Object.keys(JOB), n = all.length; let left = all; while (left.length) { left = left.filter(k => { if (PAR && !gl.isContextLost() && !gl.getProgramParameter(JOB[k].p, PAR.COMPLETION_STATUS_KHR)) return true; if (!PAR && k !== left[0]) return true; finish(k); return false; }); tell(n - left.length, n); await rest(); } }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DITHER);
   const fb = gl.createFramebuffer();
   function tex(w, h, wrap = gl.REPEAT, data = null) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); if (data) { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.generateMipmap(gl.TEXTURE_2D); } else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, data ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, data ? wrap : gl.MIRRORED_REPEAT); return t; }
-  function bake(k, w, h, set) { const t = tex(w, h), P = PR[k]; gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.useProgram(P.p); set?.(P.u); gl.bindVertexArray(P.v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return t; }
+  function bake(k, w, h, set) { if (!PR[k]) { if (!JOB[k]) start(k, FULL, BAKE(+k[4])); finish(k); } const t = tex(w, h), P = PR[k]; gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.useProgram(P.p); set?.(P.u); gl.bindVertexArray(P.v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return t; }
   const sky = bake('sky', 1024, 512);
   // stars
   const sd = new Float32Array(420 * 4); for (let i = 0; i < 420; i++) { const m = Math.random(); sd.set([Math.random(), Math.random(), .25 + m * m * m * 1.1, .25 + Math.random() * .75], i * 4); }
@@ -147,7 +152,8 @@ export function create(canvas) {
   const api = {
     gl, get calls() { return calls; }, tex: c => tex(0, 0, gl.CLAMP_TO_EDGE, c), free: t => gl.deleteTexture(t),
     retex(t, c) { bind(t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); },
-    surface: d => bake('bake', d.res || 1024, (d.res || 1024) / 2, u => { gl.uniform1i(u.type, d.type); gl.uniform3fv(u.seed, d.seed); gl.uniform3fv(u.P, d.pal.flat()); gl.uniform4fv(u.k, d.k); }),
+    warm() { for (let t = 0; t < 8; t++) if (!PR['bake' + t] && !JOB['bake' + t]) start('bake' + t, FULL, BAKE(t)); },   // so the next page finds them already compiled
+    surface: d => bake('bake' + d.type, d.res || 1024, (d.res || 1024) / 2, u => { gl.uniform3fv(u.seed, d.seed); gl.uniform3fv(u.P, d.pal.flat()); gl.uniform4fv(u.k, d.k); }),
     nebula: (s, a, b) => bake('neb', 512, 512, u => { gl.uniform3f(u.seed, s, s * .7, 0); gl.uniform3fv(u.A, a); gl.uniform3fv(u.B, b); }),
     size(w, h, r) { W = w; H = h; res = r; canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); },
     begin(cx, cy, z) { cam[0] = cx; cam[1] = cy; cam[2] = 2 * z / W; cam[3] = 2 * z / H; api.z = z; calls = 0; gl.viewport(0, 0, canvas.width, canvas.height); },

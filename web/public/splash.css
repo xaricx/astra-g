@@ -24,7 +24,7 @@ footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6p
 footer a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); text-underline-offset: 4px; text-decoration-color: #ffffff66 }
 footer a:hover { color: #8ffaff }
 footer svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
-#fade { position: fixed; inset: 0; background: #03040a; opacity: 0; pointer-events: none; transition: opacity .35s }
+#fade { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; font-size: 22px; font-weight: 600; background: #03040a; opacity: 0; pointer-events: none; transition: opacity .35s }
 main, footer { transition: opacity .3s }
 .away main, .away footer { opacity: 0 }
 .dark #fade { opacity: 1 }
