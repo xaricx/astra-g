@@ -14,7 +14,7 @@ export const TYPES = {   // icon, name, danger 0-3, reputation it earns
   escort: ['garrison', 'Escort a hauler', 1, 8], defend: ['fortress', 'Defend the port', 2, 10], patrol: ['scan1', 'Patrol sweep', 1, 5],
   bounty: ['plasma', 'Pirate bounty', 2, 8], base: ['batteries', 'Destroy a pirate station', 3, 14], raid: ['missile', 'Raid their convoy', 2, 12], siege: ['turrets', 'Knock out a port', 3, 20], block: ['rail', 'Break a blockade', 2, 10],
   survey: ['scan3', 'Survey a system', 0, 5], spy: ['scan2', 'Scan their port', 1, 8], salvage: ['network', 'Salvage a wreck', 1, 5], rescue: ['drones', 'Rescue a crew', 0, 8],
-  treaty: ['charter', 'Treaty mission', 2, 0], relic: ['aegis', 'The old drive', 3, 5],
+  treaty: ['charter', 'Treaty mission', 2, 0], relic: ['aegis', 'The old drive', 3, 5], ghost: ['cloakd', 'The ship that isn’t there', 3, 5],
 };
 // One offer is a list of steps, done in order. go: be at a tile. dock: be at a port. bring: hand over goods.
 // kill: destroy marked ships. hold: stay in the system. escort: see a ship safely in. fell: knock out a port.
@@ -60,4 +60,8 @@ export function treaty({ S, G, W, reach, rnd = Math.random }, f, at) {
 export function relic({ S, G, W, rnd = Math.random }, at) {   // three old beacons, a guardian, and home again
   const L = G.map((_, i) => i).filter(i => i && i !== at[0]).sort((a, b) => W.dist(G[b], G[at[0]]) - W.dist(G[a], G[at[0]])), tile = k => { const y = G[k].sys, c = y.cells.filter(c => W.hd(...c) >= 6 && !y.blocked.has(W.key(...c)) && !y.field.has(W.key(...c))); return c[rnd() * c.length | 0]; };
   return { id: 'relic' + S.turn, type: 'relic', f: null, from: at, s: 0, pay: 0, by: S.turn + 400, span: 400, steps: [L[6], L[3], L[0]].map(i => ({ k: 'go', i, at: tile(i), r: 0, wreck: 1 })).concat([{ k: 'kill', i: L[0], who: 'guardian', n: 1, x: 0 }, { k: 'dock', to: at }]) };
+}
+export function ghost({ S, G, W, rnd = Math.random }, at, reach) {   // two last sightings, then the ship itself, far out where nobody patrols
+  const L = reach.filter(i => i !== at[0]), wild = L.filter(i => G[i].sec < 3), N = (wild.length > 2 ? wild : L).sort((a, b) => W.dist(G[a], G[at[0]]) - W.dist(G[b], G[at[0]])), tile = k => { const y = G[k].sys, c = y.cells.filter(c => W.hd(...c) >= 5 && !y.blocked.has(W.key(...c)) && !y.field.has(W.key(...c))); return c[rnd() * c.length | 0]; }, p = [N[0] ?? at[0], N[1] ?? N[0] ?? at[0], N[2] ?? N[0] ?? at[0]];
+  return { id: 'ghost' + S.turn, type: 'ghost', f: null, from: at, s: 0, pay: 250, by: S.turn + 200, span: 200, steps: [...p.slice(0, 2).map(i => ({ k: 'go', i, at: tile(i), r: 0 })), { k: 'kill', i: p[2], who: 'guardian', n: 1, x: 0 }, { k: 'dock', to: at }] };
 }

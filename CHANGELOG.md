@@ -9,11 +9,16 @@ The first public version.
 - Trade, take jobs, fight and explore across a galaxy of hex-grid star systems
 - Five factions, wars and treaties, and a win when every faction is your ally or gone
 - Eight ship classes, a tech tree, and ports you can build
-- A technology globe you can spin, and planets and ports that grow as you come near
+- Technology and skills as six illustrated constellations you fly into
+- Skills earned by doing, and a chance to hit that's always shown before you fire
+- Drones, auto-mining, auto-repair and auto-fight, unlocked one by one
+- Shields that light up where they're hit, and flare when they fail
+- Insurance, and five special items to find
+- Planets and ports that grow as you come near
 - Auto-zoom, an Overview button, and keyboard shortcuts you can change
 - Ships rest at their own angles, bank into turns and show off now and then
 - Sound: weapons, shields, trade, travel and a quiet ship's hum
-- God mode for testing: a separate game with endless credits, any ship, and scenes to jump to. Tap the version number seven times.
+- God mode for testing: a separate game with endless credits and skill points, any ship, and scenes to jump to. Tap the version number seven times.
 - A loading screen with real progress and unreal remarks, and a much faster first start on Windows
 - An option to repair ships automatically at ports
 - Android app, portable Windows and Mac apps, a `.deb` and AppImage for Linux, and a web version for Docker

@@ -39,14 +39,17 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 | :---: | :---: |
 | <img src="docs/media/flight.gif" alt="A ship crosses a star system past planets, ports and asteroids" width="430"> | <img src="docs/media/jump.gif" alt="A ship jumps through a gate into a bending rainbow tunnel" width="430"> |
 | **Settle disagreements** | **Chart your next move** |
-| <img src="docs/media/fight.gif" alt="A gunship trades fire with two pirate raiders" width="430"> | <img src="docs/media/star-map.jpg" alt="The star map, with faction colors, war zones and jump range" width="430"> |
+| <img src="docs/media/fight.gif" alt="A gunship and its drones trade fire with pirate raiders, and shields flare when hit" width="430"> | <img src="docs/media/star-map.jpg" alt="The star map, with faction colors, war zones and jump range" width="430"> |
 | **Work the market** | **Choose what to become** |
-| <img src="docs/media/trade.jpg" alt="The trading screen at a farm colony" width="430"> | <img src="docs/media/tech.gif" alt="The technology globe turning under the player's finger" width="430"> |
+| <img src="docs/media/trade.jpg" alt="The trading screen at a farm colony" width="430"> | <img src="docs/media/tech.gif" alt="Illustrated constellations of technology and skills. The player flies into one and lights a star" width="430"> |
 
 - **Five factions** with their own ships, ports, gates and opinions of you
 - **Nineteen kinds of job**, from parcels and rescues to escorts, sieges and peace talks
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
-- **A globe of technology** to spin and explore, from bigger holds to engines that jump without a gate
+- **A sky of technology.** Six engraved constellations, from bigger holds to engines that jump without a gate
+- **Skills you earn by doing:** piloting, gunnery, engineering, trading and diplomacy
+- **Machines that help:** drones that fly beside you, and ships that mine, repair and fight by themselves
+- **Five special items**, each found in its own way. One makes you disappear.
 - **Ports you found yourself**, then build up and defend
 - **Ships with character**, that bank, corkscrew and barrel-roll between the stars
 - **Soft, unhurried sound**, made entirely in code, with no music to turn off
@@ -84,7 +87,7 @@ The warnings appear because the Windows and Mac apps aren't signed with a paid c
 
 </details>
 
-**One life, one galaxy.** There are no save slots and nothing to load. Close the game whenever you like, and it carries on from exactly where you left it. Lose your last ship and it's over, so fly like you mean it. On Windows, the game's state sits in an `Astra-G Game State` folder beside the program, so you can carry both on a USB stick.
+**One life, one galaxy.** There are no save slots and nothing to load. Close the game whenever you like, and it carries on from exactly where you left it. Lose your last ship and it's over, unless you had the sense to buy insurance. On Windows, the game's state sits in an `Astra-G Game State` folder beside the program, so you can carry both on a USB stick.
 
 ## 🧭 Flight school
 
@@ -95,8 +98,8 @@ The warnings appear because the Windows and Mac apps aren't signed with a paid c
 3. **Take a job.** **Jobs** at a port pay better than small-time trading, and they show a faction whose side you're on.
 4. **End your turn.** Other ships move, prices shift, and your moves come back. There's no clock, so take your time.
 5. **Jump.** Fly to a gate, open the **Map**, and pick a star inside the dashed circle.
-6. **Fight, or don't.** A red ring marks an enemy in range, with the damage you'd do. Tap it to fire. Pirates often take a payment instead.
-7. **Grow.** Spend credits on **Tech**, buy better **Ships**, and found your own ports.
+6. **Fight, or don't.** A red ring marks an enemy in range, with the damage you'd do and your chance to hit. Tap it to fire. Pirates often take a payment instead.
+7. **Grow.** Under **Tech**, round stars cost credits and diamonds cost skill points, which you earn by trading, exploring, fighting and finishing jobs. Buy better **Ships**, and found your own ports.
 
 **Tips from old hands**
 

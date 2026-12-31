@@ -61,7 +61,7 @@ function draw(t) {
   R.flush(); if (!body.classList.contains('lit')) { body.classList.add('lit'); boot?.done(); setTimeout(warm, 900); }
 }
 // While the title is up, fetch the game's files and get the graphics card ready, so that starting is quick.
-let warmed = false; function warm() { if (warmed) return; warmed = true; for (const f of ['main', 'boot', 'platform', 'ports', 'gates', 'icons', 'missions', 'faces', 'globe', 'sound', 'keys', 'stats', 'trade', 'rules', 'corps']) { const l = document.createElement('link'); l.rel = f === 'boot' ? 'preload' : 'modulepreload'; if (f === 'boot') l.as = 'script'; l.href = `game/${f}.js`; document.head.append(l); } R.warm(); }
+let warmed = false; function warm() { if (warmed) return; warmed = true; for (const f of ['main', 'boot', 'platform', 'ports', 'gates', 'icons', 'missions', 'faces', 'sky', 'art', 'sound', 'keys', 'stats', 'trade', 'rules', 'corps']) { const l = document.createElement('link'); l.rel = f === 'boot' ? 'preload' : 'modulepreload'; if (f === 'boot') l.as = 'script'; l.href = `game/${f}.js`; document.head.append(l); } R.warm(); }
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; draw(clock); requestAnimationFrame(frame); }
 
 $('go').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || leaving) return; e.preventDefault(); leaving = performance.now(); boot?.done(); body.classList.add('away'); const quick = still || !body.classList.contains('lit'); setTimeout(() => body.classList.add('dark'), quick ? 0 : 420); setTimeout(() => { location.href = $('go').href; }, quick ? 60 : 640); });

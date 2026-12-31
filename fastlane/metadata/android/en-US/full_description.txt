@@ -5,7 +5,9 @@ You start with one small ship, a few credits and no allies. Trade between ports,
 * Nineteen kinds of job, from parcels and rescues to escorts and sieges
 * Five factions with their own ships, ports and opinions of you
 * Wars that move borders, and treaties that end them
-* Eight ship classes, a tech tree, and stations you build and defend
+* Eight ship classes, and stations you build and defend
+* Technology and skills, drawn as constellations you fly into
+* Drones, insurance and special items to find
 * 3D ships, planets and ports on a hex grid
 
 Plays entirely offline. No ads, no accounts, no tracking and no permissions.

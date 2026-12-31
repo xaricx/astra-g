@@ -1,8 +1,9 @@
 // Made by scripts/build-sw.mjs. Don't edit by hand.
-const VERSION = 'astra-g-f19fce0edd42';
+const VERSION = 'astra-g-9c00f1eb8a28';
 const FILES = [
  "./",
  "./game/",
+ "game/art.js",
  "game/boot.js",
  "game/corps.js",
  "game/faces.js",
@@ -13,7 +14,6 @@ const FILES = [
  "game/fonts/fonts.css",
  "game/gates.js",
  "game/gl.js",
- "game/globe.js",
  "game/icons.js",
  "game/icons/icon-180.png",
  "game/icons/icon-192.png",
@@ -28,6 +28,7 @@ const FILES = [
  "game/platform.js",
  "game/ports.js",
  "game/rules.js",
+ "game/sky.js",
  "game/sound.js",
  "game/sprites.js",
  "game/stats.js",
