@@ -3,14 +3,18 @@
   "productName": "Astra-G",
   "version": "0.1.0",
   "description": "A turn-based space trading and strategy game.",
-  "author": "Aric",
+  "author": {
+    "name": "Aric",
+    "email": "xaricx@users.noreply.github.com"
+  },
   "license": "GPL-3.0-or-later",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "win": "electron-builder --win portable --x64",
-    "mac": "electron-builder --mac zip --arm64 --x64"
+    "mac": "electron-builder --mac zip --arm64 --x64",
+    "linux": "electron-builder --linux deb AppImage --x64"
   },
   "build": {
     "appId": "io.github.xaricx.astrag",
@@ -46,12 +50,33 @@
     },
     "linux": {
       "icon": "build/icon.png",
-      "category": "Game"
+      "category": "Game",
+      "synopsis": "Turn-based space trading and strategy",
+      "description": "Trade, fight and make allies across a galaxy of wormhole gates. Plays offline.",
+      "executableName": "astra-g",
+      "desktop": {
+        "entry": {
+          "Name": "Astra-G",
+          "Comment": "Another Space Trading Game",
+          "Keywords": "space;trading;strategy;hex;"
+        }
+      },
+      "syncDesktopName": true
     },
-    "publish": null
+    "publish": null,
+    "deb": {
+      "artifactName": "Astra-G-Linux.deb",
+      "packageName": "astra-g",
+      "packageCategory": "games"
+    },
+    "appImage": {
+      "artifactName": "Astra-G-Linux.AppImage"
+    }
   },
   "devDependencies": {
     "electron": "45.8.3",
     "electron-builder": "26.18.0"
-  }
+  },
+  "homepage": "https://github.com/xaricx/astra-g",
+  "desktopName": "astra-g.desktop"
 }

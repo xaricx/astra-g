@@ -34,6 +34,7 @@ The README's download links always point to the newest published release. After 
 | Android | `cd android && ./gradlew assembleRelease`, with Java 17 and the Android SDK. Put the key's details in `android/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). |
 | Windows | `cd desktop && npm ci && npm run win`, on Windows or Linux |
 | Mac | `cd desktop && npm ci && npm run mac`, on a Mac |
+| Linux | `cd desktop && npm ci && npm run linux`, on Linux. Makes a `.deb` for Ubuntu and a portable AppImage. |
 
 ## F-Droid
 

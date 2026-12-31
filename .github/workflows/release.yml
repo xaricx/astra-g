@@ -1,4 +1,4 @@
-# Push a tag such as v0.1.0. This builds the container image and the Android, Windows and Mac downloads, then
+# Push a tag such as v0.1.0. This builds the container image and the Android, Windows, Mac and Linux downloads, then
 # attaches them to a draft release for you to check and publish. The README's download links go to the newest published release.
 name: Release
 on:
@@ -58,7 +58,7 @@ jobs:
     needs: draft
     strategy:
       fail-fast: false
-      matrix: { include: [{ os: windows-latest, target: win }, { os: macos-latest, target: mac }] }
+      matrix: { include: [{ os: windows-latest, target: win }, { os: macos-latest, target: mac }, { os: ubuntu-latest, target: linux }] }
     runs-on: ${{ matrix.os }}
     permissions: { contents: write }
     defaults: { run: { shell: bash } }
@@ -71,4 +71,4 @@ jobs:
         working-directory: desktop
       - run: |
           cd desktop/dist
-          for f in Astra-G-*.exe Astra-G-*.zip; do [ -f "$f" ] || continue; shasum -a 256 "$f" > "$f.sha256"; gh release upload "$GITHUB_REF_NAME" "$f" "$f.sha256" --clobber; done
+          for f in Astra-G-*.exe Astra-G-*.zip Astra-G-*.deb Astra-G-*.AppImage; do [ -f "$f" ] || continue; shasum -a 256 "$f" > "$f.sha256"; gh release upload "$GITHUB_REF_NAME" "$f" "$f.sha256" --clobber; done

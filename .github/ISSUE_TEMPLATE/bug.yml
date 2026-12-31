@@ -8,7 +8,7 @@ body:
     validations: { required: true }
   - type: dropdown
     id: where
-    attributes: { label: "Which version?", options: [Android app, Windows app, Mac app, Web version] }
+    attributes: { label: "Which version?", options: [Android app, Windows app, Mac app, Linux app, Web version] }
     validations: { required: true }
   - type: input
     id: device

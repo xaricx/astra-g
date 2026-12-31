@@ -29,12 +29,12 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 | **Settle disagreements** | **Chart your next move** |
 | <img src="docs/media/fight.gif" alt="A gunship trades fire with two pirate raiders" width="430"> | <img src="docs/media/star-map.jpg" alt="The star map, with faction colors, war zones and jump range" width="430"> |
 | **Work the market** | **Choose what to become** |
-| <img src="docs/media/trade.jpg" alt="The trading screen at a farm colony" width="430"> | <img src="docs/media/tech-tree.jpg" alt="The technology tree" width="430"> |
+| <img src="docs/media/trade.jpg" alt="The trading screen at a farm colony" width="430"> | <img src="docs/media/tech.gif" alt="The technology globe turning under the player's finger" width="430"> |
 
 - **Five factions** with their own ships, ports, gates and opinions of you
 - **Nineteen kinds of job**, from parcels and rescues to escorts, sieges and peace talks
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
-- **A tech tree** that runs from bigger holds to engines that jump without a gate
+- **A globe of technology** to spin and explore, from bigger holds to engines that jump without a gate
 - **Ports you found yourself**, then build up and defend
 
 ## 🚀 Download
@@ -45,7 +45,9 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 | **Windows** 10 or 11, 64-bit | [**Astra-G-Windows.exe**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Windows.exe) | Nothing to install, just double-click. If Windows warns you, choose **More info**, then **Run anyway**. |
 | **Mac**, Apple silicon | [**Astra-G-Mac-arm64.zip**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Mac-arm64.zip) | Unzip and open it. When macOS stops it, go to **System Settings > Privacy & Security** and choose **Open Anyway**. |
 | **Mac**, Intel | [**Astra-G-Mac-x64.zip**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Mac-x64.zip) | Same as above. |
-| **iPhone, iPad, Linux** | The web version | [Host it](#-run-your-own-port) and open it in a browser. On an iPhone or iPad, use **Share > Add to Home Screen**. |
+| **Ubuntu** 22.04 or later, 64-bit | [**Astra-G-Linux.deb**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.deb) | Open it with App Center, or run `sudo apt install ./Astra-G-Linux.deb`. Astra-G then appears among your apps. |
+| **Other Linux**, 64-bit | [**Astra-G-Linux.AppImage**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.AppImage) | Nothing to install. Allow it to run (`chmod +x Astra-G-Linux.AppImage`), then double-click. Some systems need the `libfuse2` package. |
+| **iPhone, iPad** | The web version | [Host it](#-run-your-own-port), open it in Safari, then use **Share > Add to Home Screen**. |
 
 The warnings appear because the Windows and Mac apps aren't signed with a paid certificate. Each download has a `.sha256` file beside it on the [releases page](https://github.com/xaricx/astra-g/releases) if you'd like to check that it arrived intact.
 
@@ -90,7 +92,7 @@ To use another port, run `ASTRA_G_PORT=9000 docker compose up -d --build`. For P
 | --- | --- |
 | [`web/`](web) | The game, the title screen and the Docker setup. Everything else wraps this. |
 | [`android/`](android) | The Android app. No permissions and no Google services. |
-| [`desktop/`](desktop) | The portable Windows and Mac apps, made with Electron |
+| [`desktop/`](desktop) | The Windows, Mac and Linux apps, made with Electron |
 | [`docs/`](docs) | Release guide and the pictures on this page |
 | [`fastlane/`](fastlane), [`fdroid/`](fdroid) | App store text and a draft for F-Droid |
 

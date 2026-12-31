@@ -19,6 +19,7 @@ Open http://localhost:8000/game/, edit a file, and reload. There's nothing to in
 | `worlds.js` | The galaxy, star systems and planets |
 | `models.js`, `fleets.js`, `ports.js`, `gates.js` | 3D models, all made in code |
 | `gl.js`, `sprites.js` | The WebGL renderer and its effects |
+| `globe.js` | The technology globe |
 
 ## Before you open a pull request
 
