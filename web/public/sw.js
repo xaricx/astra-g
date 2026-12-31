@@ -1,5 +1,5 @@
 // Made by scripts/build-sw.mjs. Don't edit by hand.
-const VERSION = 'astra-g-5b9f33c535c2';
+const VERSION = 'astra-g-a7991bfa5805';
 const FILES = [
  "./",
  "./game/",
@@ -36,7 +36,11 @@ const FILES = [
  "splash.js"
 ];
 addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
-addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('astra-g-') && k !== VERSION).map(k => caches.delete(k)))).then(() => clients.claim())));
+// After an update, a title screen that opened from the older copy is reloaded, so nobody is left looking at yesterday's version. A game in progress is left alone.
+addEventListener('activate', e => e.waitUntil((async () => {
+  const old = (await caches.keys()).filter(k => k.startsWith('astra-g-') && k !== VERSION); await Promise.all(old.map(k => caches.delete(k))); await clients.claim();
+  if (old.length) for (const c of await clients.matchAll({ type: 'window' })) if (!/\/game\/(index\.html)?$/.test(new URL(c.url).pathname)) c.navigate(c.url).catch(() => { });
+})()));
 addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   const key = u.pathname.replace(/index\.html$/, '');

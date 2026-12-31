@@ -17,9 +17,10 @@ const CONVOY = [
   { k: 'freighter', f: 1, x: .62, y: .30, s: 1.25, v: .0080, a: -.10 }, { k: 'courier', f: 4, x: -.60, y: .115, s: 1.5, v: .0260, a: -.16 },
   { k: 'gunship', f: 2, x: -.52, y: .335, s: 1.35, v: .0120, a: -.12 }, { k: 'smuggler', f: 3, x: .40, y: .02, s: 1.05, v: .0210, a: -.16 }];
 
-const boot = window.boot, beat = () => new Promise(f => setTimeout(f, 0));
+const boot = window.boot, beat = () => new Promise(f => setTimeout(f, 0)), shown = () => new Promise(f => { requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 30))); setTimeout(f, 400); });   // let the title appear before the heavy work starts
 async function setup() {
-  R = await create($('sky'), (n, all) => boot?.step(.25 + .65 * n / all), [1]); await beat(); const A = build(); atlas = R.tex(A.canvas); FR = A.f; band = R.tex(milky());
+  await shown();
+  R = await create($('sky'), (n, all) => boot?.step(.25 + .60 * n / all, n < all * .5 ? `Mixing starlight, ${n} of ${all}` : `Assembling the convoy, ${n} of ${all}`), [1]); boot?.step(.9, 'Raising the sun'); await beat(); const A = build(); atlas = R.tex(A.canvas); FR = A.f; band = R.tex(milky());
   neb = R.nebula(11.7, [.05, .09, .20], [.03, .07, .15]);
   world = Object.assign(planet(1, rng(41), { fx: 'cities', pal: 0 }), { res: innerWidth > 900 ? 2048 : 1024, L: [-.93, -.37], spin: .0016, tilt: 1.15 }); world.tex = R.surface(world);
   addEventListener('resize', size); size();
