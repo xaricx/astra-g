@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/media/title.gif" alt="Astra-G title screen: a white flagship and its escort cross above a blue world" width="880">
-
-### Another Space Trading Game
+<img src="docs/media/hero.gif" alt="Astra-G. Ships cross above a night-side world with glowing cities, storms and an aurora, then jump away in a flash of light" width="960">
 
 One small ship. A few credits. Five factions who haven't made up their minds about you.
 
@@ -20,6 +18,20 @@ One small ship. A few credits. Five factions who haven't made up their minds abo
 Astra-G is a turn-based game of trade, war and diplomacy on a hex grid. Haul food to a hungry mining town, run contraband past the patrols, hunt pirates, or build a port of your own. Wars break out and borders move whether you take a side or not. You win when every faction is either your ally or gone.
 
 It's free, it plays offline, and there are no ads, accounts or tracking.
+
+<div align="center">
+
+### Worlds to find
+
+<img src="docs/media/worlds.gif" alt="Seven turning planets: lava, desert, living, gas giant, ocean, ice and toxic" width="960">
+
+### Factions to win over, or not
+
+<img src="docs/media/fleet.gif" alt="The flagships of the five factions, turning: Aurelian Yards, Halcyon Line, Vantor Group, Korrin Salvage and Orbital Combine" width="960">
+
+<sub>Every ship and planet here is a real 3D model from the game.</sub>
+
+</div>
 
 ## 🛰 From the bridge
 
