@@ -1,5 +1,6 @@
-# Push a tag such as v0.1.0. This builds the container image and the Android, Windows, Mac and Linux downloads, then
-# attaches them to a draft release for you to check and publish. The README's download links go to the newest published release.
+# Push a tag such as v0.1.0. This builds the Android, Windows, Mac and Linux downloads, then
+# attaches them to a draft release for you to check and publish. (image.yml publishes the container image.)
+# The README's download links go to the newest published release.
 name: Release
 on:
   push:
@@ -13,24 +14,6 @@ jobs:
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
     steps:
       - run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Astra-G ${GITHUB_REF_NAME#v}" --generate-notes
-  image:
-    runs-on: ubuntu-latest
-    permissions: { contents: read, packages: write }
-    steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-qemu-action@v4
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
-        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ github.token }}' }
-      - id: meta
-        uses: docker/metadata-action@v6
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=semver,pattern={{version}}
-            type=raw,value=latest
-      - uses: docker/build-push-action@v7
-        with: { context: web, platforms: 'linux/amd64,linux/arm64', push: true, tags: '${{ steps.meta.outputs.tags }}', labels: '${{ steps.meta.outputs.labels }}' }
   android:
     needs: draft
     runs-on: ubuntu-latest

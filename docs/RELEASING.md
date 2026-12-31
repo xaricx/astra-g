@@ -25,7 +25,9 @@ It asks for a password and saves the key outside this folder. If the [GitHub com
 3. Commit, then `git tag v0.2.0 && git push && git push --tags`. For 0.1.0, skip step 1.
 4. When the Release workflow finishes, open the draft on the releases page, try the downloads, and publish it
 
-The README's download links always point to the newest published release. After the first one, check that the container image is public under **Packages > astra-g > Package settings**.
+The README's download links always point to the newest published release.
+
+The container image is separate: every change to `web/` on `main` publishes a new `ghcr.io/xaricx/astra-g:latest`.
 
 ## Building by hand
 

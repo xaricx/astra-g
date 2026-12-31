@@ -74,17 +74,13 @@ Your game saves by itself, on your device. On Windows the saves sit in an `Astra
 
 ## 🐳 Run your own port
 
-The web version is a folder of plain files behind a small web server. You need [Docker](https://docs.docker.com/get-started/get-docker/).
+The web version comes as a small, ready-made [Docker](https://docs.docker.com/get-started/get-docker/) image for Intel, AMD and ARM servers:
 
 ```sh
-git clone https://github.com/xaricx/astra-g.git
-cd astra-g/web
-docker compose up -d --build
+docker run -d --name astra-g --restart unless-stopped -p 8095:8080 ghcr.io/xaricx/astra-g:latest
 ```
 
-Then open <http://localhost:8095>.
-
-To use another port, run `ASTRA_G_PORT=9000 docker compose up -d --build`. For Portainer, updates, HTTPS and running it without Docker, see the [web guide](web/README.md).
+Then open <http://localhost:8095>. For Docker Compose, updates, reverse proxies and building it yourself, see the [web guide](web/README.md).
 
 ## 🔧 Under the hull
 
