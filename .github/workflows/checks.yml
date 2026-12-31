@@ -1,0 +1,41 @@
+# Runs on every change: is the code sound, does the container start, does the Android app build?
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Every script parses
+        run: |
+          for f in web/public/*.js web/public/game/*.js; do node --input-type=module --check < "$f" || { echo "::error file=$f::Does not parse"; exit 1; }; done
+          node --check desktop/main.js
+      - name: The offline file list is up to date
+        run: node scripts/build-sw.mjs --check
+      - name: The game links to nothing outside itself
+        run: "! grep -rnE 'https?://' web/public/game --include='*.js' --include='*.html' --include='*.css' | grep -v 'www.w3.org'"
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose -f web/compose.yaml up -d --build --wait --wait-timeout 60
+      - run: |
+          for p in healthz '' game/ sw.js manifest.webmanifest game/fonts/fonts.css; do curl -fsS -o /dev/null -w "%{http_code} /$p\n" "http://127.0.0.1:8095/$p"; done
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17 }
+      - run: sh ./gradlew --no-daemon assembleDebug
+        working-directory: android

@@ -1,0 +1,22 @@
+// Writes web/public/sw.js, which keeps the whole game on the device for offline play. Run it after changing anything in web/public:
+//   node scripts/build-sw.mjs          writes the file
+//   node scripts/build-sw.mjs --check  fails if the file is out of date (used by the automatic checks)
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../web/public/', import.meta.url)), TEXT = /\.(js|css|html|svg|webmanifest)$/;
+const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile() && f.name[0] !== '.').map(f => `${f.parentPath}/${f.name}`.replaceAll('\\', '/').slice(root.replaceAll('\\', '/').length).replace(/^\//, '')).filter(f => f !== 'sw.js' && f !== 'cover.jpg').sort();
+const hash = createHash('sha256'); for (const f of files) hash.update(f).update(TEXT.test(f) ? readFileSync(root + f, 'utf8').replaceAll('\r\n', '\n') : readFileSync(root + f));
+const out = `// Made by scripts/build-sw.mjs. Don't edit by hand.
+const VERSION = 'astra-g-${hash.digest('hex').slice(0, 12)}';
+const FILES = ${JSON.stringify(['./', './game/', ...files.filter(f => !f.endsWith('index.html'))], null, 1)};
+addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('astra-g-') && k !== VERSION).map(k => caches.delete(k)))).then(() => clients.claim())));
+addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const key = u.pathname.replace(/index\\.html$/, '');
+  e.respondWith(caches.open(VERSION).then(c => c.match(key)).then(r => r || fetch(e.request)));
+});
+`;
+if (process.argv.includes('--check')) { let now = ''; try { now = readFileSync(root + 'sw.js', 'utf8').replaceAll('\r\n', '\n'); } catch { } if (now !== out) { console.error('web/public/sw.js is out of date. Run: node scripts/build-sw.mjs'); process.exit(1); } console.log('sw.js is up to date'); }
+else { writeFileSync(root + 'sw.js', out); console.log(`sw.js covers ${files.length} files`); }

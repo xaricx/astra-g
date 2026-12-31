@@ -1,0 +1,25 @@
+# Draft for fdroiddata. Goes in as metadata/io.github.xaricx.astrag.yml in your merge request.
+Categories:
+  - Games
+License: GPL-3.0-or-later
+AuthorName: Aric
+SourceCode: https://github.com/xaricx/astra-g
+IssueTracker: https://github.com/xaricx/astra-g/issues
+
+AutoName: Astra-G
+
+RepoType: git
+Repo: https://github.com/xaricx/astra-g.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: android/app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1

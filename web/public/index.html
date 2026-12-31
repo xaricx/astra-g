@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Astra-G: Another Space Trading Game</title>
+<meta name="description" content="A free, open-source, turn-based space trading and strategy game. One small ship, five factions, and a galaxy of wormhole gates.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020205">
+<meta property="og:title" content="Astra-G">
+<meta property="og:description" content="Another Space Trading Game. Turn-based, free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cover.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="game/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="game/icons/icon-180.png">
+<link rel="stylesheet" href="game/fonts/fonts.css">
+<link rel="stylesheet" href="splash.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <h1><span class="sr">Astra-G</span><span class="mark" aria-hidden="true"><i>A</i><i>S</i><i>T</i><i>R</i><i>A</i><i class="dash"></i><i class="g">G</i></span></h1>
+  <p class="tag">Another Space Trading Game</p>
+  <a id="go" href="game/"><span id="goT">Start game</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></a>
+  <p id="note" hidden>Your last game is waiting where you left it.</p>
+</main>
+<footer>
+  <a href="https://github.com/xaricx/astra-g" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Source code on GitHub</a>
+  <span>Free. No ads, no accounts, no tracking.</span>
+</footer>
+<div id="fade"></div>
+<script type="module" src="splash.js"></script>
+</body>
+</html>

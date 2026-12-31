@@ -1,0 +1,11 @@
+name: An idea
+description: A new feature, or a change to how something plays
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: "What's the idea?" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "What would it make better?", description: "The problem matters as much as the fix." }

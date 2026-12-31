@@ -1,0 +1,34 @@
+:root { --ink: #f3efe6; --dim: #a9b4c8; --teal: #19e6f0; --gold: #ffd166 }
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0; background: #020205; overflow: hidden }
+body { color: var(--ink); font: 500 16px/1.4 'Chakra Petch', system-ui, sans-serif; color-scheme: dark; display: flex; flex-direction: column }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease-out }
+.lit #sky { opacity: 1 }
+body::after { content: ''; position: fixed; inset: auto 0 0; height: 26vh; background: linear-gradient(#02020500, #020205d9); pointer-events: none }
+main { position: relative; text-align: center; padding: calc(13vh + env(safe-area-inset-top, 0px)) 20px 0; flex: 1; min-height: 0 }
+h1 { margin: 0; line-height: 1 }
+.mark { display: inline-flex; align-items: center; gap: .16em; font-weight: 700; font-size: clamp(50px, 14.2vw, 158px) }
+.mark i { font-style: normal; background: linear-gradient(178deg, #fff 22%, #cfe6fb 48%, #6f9ccb 78%, #35587f); -webkit-background-clip: text; background-clip: text; color: transparent; animation: rise .9s cubic-bezier(.2, .8, .2, 1) backwards }
+.mark i:nth-child(2) { animation-delay: .06s } .mark i:nth-child(3) { animation-delay: .12s } .mark i:nth-child(4) { animation-delay: .18s } .mark i:nth-child(5) { animation-delay: .24s }
+.mark .dash { width: .3em; height: .085em; background: var(--teal); box-shadow: 0 0 .16em #19e6f0aa; animation-delay: .34s }
+.mark .g { background-image: linear-gradient(178deg, #e9ffff 18%, #6ff3fa 48%, #16b3c4 80%, #0b6476); animation-delay: .4s }
+@keyframes rise { from { opacity: 0; transform: translateY(.22em) } }
+.tag { margin: 14px 0 0; font-size: clamp(15px, 2.1vw, 23px); color: #d3deee; text-shadow: 0 1px 8px #000 }
+#go { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(28px, 5.5vh, 56px); min-width: 230px; min-height: 60px; padding: 12px 30px; font-weight: 700; font-size: 21px; color: #03161a; text-decoration: none; background: linear-gradient(#8ffaff, #19e6f0 55%, #0fbccb); border-radius: 11px; box-shadow: 0 0 0 1px #d9feff inset, 0 6px 34px #19e6f055; transition: transform .16s, box-shadow .16s }
+#go svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+#go:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #fff inset, 0 10px 46px #19e6f08c }
+#go:active { transform: translateY(1px) }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+#note { margin: 14px 0 0; color: var(--dim); font-size: 15px; text-shadow: 0 1px 6px #000 }
+footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between; align-items: center; padding: 14px 26px calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 15px; color: #b9c6da; text-shadow: 0 1px 5px #000, 0 0 12px #000 }
+footer a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); text-underline-offset: 4px; text-decoration-color: #ffffff66 }
+footer a:hover { color: #8ffaff }
+footer svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+#fade { position: fixed; inset: 0; background: #03040a; opacity: 0; pointer-events: none; transition: opacity .35s }
+main, footer { transition: opacity .3s }
+.away main, .away footer { opacity: 0 }
+.dark #fade { opacity: 1 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 620px) { footer { flex-direction: column; justify-content: center; gap: 0; text-align: center } main { padding-top: calc(17vh + env(safe-area-inset-top, 0px)) } }
+@media (max-height: 520px) { main { padding-top: 5vh } .mark { font-size: clamp(44px, 19vh, 90px) } #go { margin-top: 16px; min-height: 50px } #note { margin-top: 8px } footer { padding-block: 0 6px } }
+@media (prefers-reduced-motion: reduce) { .mark i { animation: none } #sky, #fade, main, footer, #go { transition: none } }

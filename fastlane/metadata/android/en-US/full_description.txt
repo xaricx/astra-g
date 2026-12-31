@@ -1,0 +1,11 @@
+You start with one small ship, a few credits and no allies. Trade between ports, take on work, and decide which of five factions to help. You win when every faction is either your ally or gone.
+
+* Turn-based: take as long as you like over every move
+* Buy low, sell high, and learn what each port needs
+* Nineteen kinds of job, from parcels and rescues to escorts and sieges
+* Five factions with their own ships, ports and opinions of you
+* Wars that move borders, and treaties that end them
+* Eight ship classes, a tech tree, and stations you build and defend
+* 3D ships, planets and ports on a hex grid
+
+Plays entirely offline. No ads, no accounts, no tracking and no permissions.

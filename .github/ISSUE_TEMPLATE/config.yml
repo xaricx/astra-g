@@ -1,0 +1,3 @@
+blank_issues_enabled: true
+contact_links:
+  - { name: Report a security problem, url: "https://github.com/xaricx/astra-g/security/advisories/new", about: Please report these privately. }

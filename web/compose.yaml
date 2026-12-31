@@ -1,0 +1,15 @@
+services:
+  astra-g:
+    build: .
+    image: astra-g:latest
+    container_name: astra-g
+    restart: unless-stopped
+    ports:
+      - "${ASTRA_G_PORT:-8095}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,57 @@
+{
+  "name": "astra-g-desktop",
+  "productName": "Astra-G",
+  "version": "0.1.0",
+  "description": "A turn-based space trading and strategy game.",
+  "author": "Aric",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "win": "electron-builder --win portable --x64",
+    "mac": "electron-builder --mac zip --arm64 --x64"
+  },
+  "build": {
+    "appId": "io.github.xaricx.astrag",
+    "electronLanguages": [
+      "en"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/public/game",
+        "to": "game"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Astra-G-Windows.exe"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.strategy-games",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "Astra-G-Mac-${arch}.zip"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Game"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  }
+}

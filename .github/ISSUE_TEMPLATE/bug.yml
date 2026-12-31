@@ -1,0 +1,18 @@
+name: Something's broken
+description: A crash, a glitch, or a rule that doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: "What happened?", description: "What you did, what you saw, and what you expected instead. A screenshot helps." }
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes: { label: "Which version?", options: [Android app, Windows app, Mac app, Web version] }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Device and browser, placeholder: 'Pixel 8, Android 16. Or: Windows 11, Firefox 146' }
+  - type: input
+    id: turn
+    attributes: { label: Game version and turn, placeholder: '0.1.0, turn 48' }

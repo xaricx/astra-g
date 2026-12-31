@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// Signing details live outside the repository. Without them you still get an unsigned release build.
+def keys = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'io.github.xaricx.astrag'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.xaricx.astrag'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    // The app and the website share one copy of the game.
+    sourceSets { main { assets.srcDirs = ['../../web/public/game'] } }
+
+    signingConfigs {
+        if (keyFile.exists()) release {
+            storeFile rootProject.file(keys['storeFile'])
+            storePassword keys['storePassword']
+            keyAlias keys['keyAlias']
+            keyPassword keys['keyPassword']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    // Leaves out Google's encrypted dependency list, which F-Droid can't check.
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
+}

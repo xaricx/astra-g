@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.gif binary
+*.woff2 binary
+*.jar binary
+web/public/sw.js linguist-generated=true
+desktop/package-lock.json linguist-generated=true
