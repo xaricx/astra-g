@@ -18,18 +18,18 @@ export const TYPES = {   // icon, name, danger 0-3, reputation it earns
 };
 // One offer is a list of steps, done in order. go: be at a tile. dock: be at a port. bring: hand over goods.
 // kill: destroy marked ships. hold: stay in the system. escort: see a ship safely in. fell: knock out a port.
-export function offers({ S, G, W, T, reach, trip, rnd = Math.random }, i, j) {
+export function offers({ S, G, W, T, reach, trip, rate = 8, rnd = Math.random }, i, j) {
   const st = G[i].sys.stations[j], f = own(st.m), rep = f == null ? 0 : S.rep[f], t = S.turn, L = [], pick = a => a[rnd() * a.length | 0], foes = f == null ? [] : S.wars.filter(w => w.a === f || w.b === f).map(w => w.a === f ? w.b : w.a); if (rep <= -60) return [];
   const near = reach.filter(k => k !== i), portsAt = (k, ok = () => 1) => G[k].sys.stations.map((x, n) => [k, n, x]).filter(p => !(p[0] === i && p[1] === j) && !p[2].m.out && ok(p[2].m, p)), all = (ok) => [i, ...near].flatMap(k => portsAt(k, ok)), tile = (k, far = 4) => { const y = G[k].sys, c = y.cells.filter(c => W.hd(...c) >= far && !y.blocked.has(W.key(...c)) && !y.field.has(W.key(...c))); return c.length ? pick(c) : null; };
-  const days = to => trip([i, j], to)?.t ?? 14, pay = (n, k = 1) => Math.round((8 + n * 2.7) * k * (1 + .05 * (st.m.std || 0) + (rep > 0 ? rep * .003 : rep < -20 ? rep * .003 : 0)));
+  const days = to => trip([i, j], to)?.t ?? 14, pay = (n, k = 1) => Math.round((n + 1) * rate * .8 * k * (1 + .05 * (st.m.std || 0) + (rep > 0 ? rep * .003 : rep < -20 ? rep * .003 : 0)));
   const add = (type, n, steps, o = {}) => L.push({ id: 'm' + t + '_' + i + '_' + j + '_' + L.length + (rnd() * 1e4 | 0), type, f, from: [i, j], steps, s: 0, by: t + Math.ceil(n * 1.9) + 6, span: Math.ceil(n * 1.9) + 6, pay: pay(n, o.k), ...o });
   const wants = T.ECON[st.m.econ].wants.filter(g => T.legal(st.m, g)), quiet = all(m => m.law > 0);
   const MAKE = {
     express: () => { const p = pick(all()); if (!p) return; const n = days(p); add('express', n, [{ k: 'dock', to: [p[0], p[1]] }], { k: 1.7, by: t + n + 3, span: n + 3 }); },
     people: () => { const p = pick(all()); if (p) add('people', days(p), [{ k: 'dock', to: [p[0], p[1]] }], { k: 1.35, calm: 1 }); },
-    supply: () => { const g = pick(wants), n = 5 + (rnd() * 4 | 0); if (g) add('supply', 9, [{ k: 'bring', to: [i, j], g, n, had: 0 }], { pay: Math.round(T.GOODS[g].base * n * 1.75 + 12) }); },
-    relief: () => { const e = S.events.filter(e => (e.i === i || near.includes(e.i)) && ['drought', 'famine', 'plague'].includes(e.k)), v = pick(e); if (!v) return; const g = { drought: 'water', famine: 'food', plague: 'medicine' }[v.k], p = pick(G[v.i].sys.stations.map((x, n) => [v.i, n, x]).filter(p => !p[2].m.out)); if (p) add('relief', days(p) + 5, [{ k: 'bring', to: [p[0], p[1]], g, n: 6, had: 0 }], { pay: Math.round(T.GOODS[g].base * 6 * 2.2 + 15), by: Math.min(v.until + 4, t + 40) }); },
-    ore: () => add('ore', 10, [{ k: 'bring', to: [i, j], g: 'ore', n: 8, had: 0 }], { pay: 8 * 13 }),
+    supply: () => { const g = pick(wants), n = 5 + (rnd() * 4 | 0); if (g) add('supply', 9, [{ k: 'bring', to: [i, j], g, n, had: 0 }], { pay: Math.round(T.GOODS[g].base * n * 1.35 + 8 * rate) }); },
+    relief: () => { const e = S.events.filter(e => (e.i === i || near.includes(e.i)) && ['drought', 'famine', 'plague'].includes(e.k)), v = pick(e); if (!v) return; const g = { drought: 'water', famine: 'food', plague: 'medicine' }[v.k], p = pick(G[v.i].sys.stations.map((x, n) => [v.i, n, x]).filter(p => !p[2].m.out)); if (p) add('relief', days(p) + 5, [{ k: 'bring', to: [p[0], p[1]], g, n: 6, had: 0 }], { pay: Math.round(T.GOODS[g].base * 6 * 1.6 + (days(p) + 4) * rate), by: Math.min(v.until + 4, t + 40) }); },
+    ore: () => add('ore', 10, [{ k: 'bring', to: [i, j], g: 'ore', n: 8, had: 0 }], { pay: Math.round(8 * 10 + 7 * rate) }),
     smuggle: () => { const p = pick(quiet); if (p) add('smuggle', days(p), [{ k: 'dock', to: [p[0], p[1]] }], { k: 2.1, hot: 1 }); },
     escort: () => { const p = pick(portsAt(i)); if (p) add('escort', 8, [{ k: 'escort', i, to: [p[0], p[1]] }], { k: 1.7 }); },
     defend: () => add('defend', 7, [{ k: 'hold', i, to: [i, j], turns: 6, n: 0 }], { k: 2.1 }),
@@ -61,7 +61,7 @@ export function relic({ S, G, W, rnd = Math.random }, at) {   // three old beaco
   const L = G.map((_, i) => i).filter(i => i && i !== at[0]).sort((a, b) => W.dist(G[b], G[at[0]]) - W.dist(G[a], G[at[0]])), tile = k => { const y = G[k].sys, c = y.cells.filter(c => W.hd(...c) >= 6 && !y.blocked.has(W.key(...c)) && !y.field.has(W.key(...c))); return c[rnd() * c.length | 0]; };
   return { id: 'relic' + S.turn, type: 'relic', f: null, from: at, s: 0, pay: 0, by: S.turn + 400, span: 400, steps: [L[6], L[3], L[0]].map(i => ({ k: 'go', i, at: tile(i), r: 0, wreck: 1 })).concat([{ k: 'kill', i: L[0], who: 'guardian', n: 1, x: 0 }, { k: 'dock', to: at }]) };
 }
-export function ghost({ S, G, W, rnd = Math.random }, at, reach) {   // two last sightings, then the ship itself, far out where nobody patrols
+export function ghost({ S, G, W, rate = 8, rnd = Math.random }, at, reach) {   // two last sightings, then the ship itself, far out where nobody patrols
   const L = reach.filter(i => i !== at[0]), wild = L.filter(i => G[i].sec < 3), N = (wild.length > 2 ? wild : L).sort((a, b) => W.dist(G[a], G[at[0]]) - W.dist(G[b], G[at[0]])), tile = k => { const y = G[k].sys, c = y.cells.filter(c => W.hd(...c) >= 5 && !y.blocked.has(W.key(...c)) && !y.field.has(W.key(...c))); return c[rnd() * c.length | 0]; }, p = [N[0] ?? at[0], N[1] ?? N[0] ?? at[0], N[2] ?? N[0] ?? at[0]];
-  return { id: 'ghost' + S.turn, type: 'ghost', f: null, from: at, s: 0, pay: 250, by: S.turn + 200, span: 200, steps: [...p.slice(0, 2).map(i => ({ k: 'go', i, at: tile(i), r: 0 })), { k: 'kill', i: p[2], who: 'guardian', n: 1, x: 0 }, { k: 'dock', to: at }] };
+  return { id: 'ghost' + S.turn, type: 'ghost', f: null, from: at, s: 0, pay: Math.round(40 * rate), by: S.turn + 200, span: 200, steps: [...p.slice(0, 2).map(i => ({ k: 'go', i, at: tile(i), r: 0 })), { k: 'kill', i: p[2], who: 'guardian', n: 1, x: 0 }, { k: 'dock', to: at }] };
 }

@@ -47,6 +47,7 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 - **Nineteen kinds of job**, from parcels and rescues to escorts, sieges and peace talks
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
 - **A sky of technology.** Six engraved constellations, from bigger holds to engines that jump without a gate
+- **A galaxy worth exploring:** 24 systems, an unknown signal in each, and technology that takes know-how from all over
 - **Skills you earn by doing:** piloting, gunnery, engineering, trading and diplomacy
 - **Machines that help:** drones that fly beside you, and ships that mine, repair and fight by themselves
 - **Five special items**, each found in its own way. One makes you disappear.
@@ -100,6 +101,7 @@ The warnings appear because the Windows and Mac apps aren't signed with a paid c
 5. **Jump.** Fly to a gate, open the **Map**, and pick a star inside the dashed circle.
 6. **Fight, or don't.** A red ring marks an enemy in range, with the damage you'd do and your chance to hit. Tap it to fire. Pirates often take a payment instead.
 7. **Grow.** Under **Tech**, round stars cost credits and diamonds cost skill points, which you earn by trading, exploring, fighting and finishing jobs. Buy better **Ships**, and found your own ports.
+8. **Explore.** Mapmakers pay for your first visit to every system, and better technology needs more of the galaxy seen.
 
 **Tips from old hands**
 

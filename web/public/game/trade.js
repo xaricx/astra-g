@@ -14,7 +14,7 @@ export const EVENTS = {
   drought: { n: 'Drought', up: { water: 3 }, t: 'Wells have run dry. Water sells for about three times the usual price.' }, famine: { n: 'Famine', up: { food: 2.6 }, t: 'Harvests failed. Food prices have more than doubled.' }, plague: { n: 'Outbreak', up: { medicine: 2.3 }, t: 'Hospitals are full. Medicine prices have more than doubled.' },
   war: { n: 'Border war', up: { arms: 2.2, ore: 1.7 }, t: 'Fighting has broken out. Weapons and ore are in demand.' }, boom: { n: 'Building boom', up: { machines: 1.7, robots: 1.6 }, t: 'Construction is racing ahead. Machines and robots fetch a premium.' }, glut: { n: 'Bumper crop', up: { food: .5, water: .6 }, t: 'Stores are overflowing. Food and water are going cheap.' },
 };
-const PLANET = ['mine', 'farm', 'farm', 'factory', 'mine', 'lab', 'factory', 'lab'], STEP = 1.04, step = g => g === 'ore' ? 1.085 : STEP;   // ore gluts fast, so digging alone won't make you rich
+const PLANET = ['mine', 'farm', 'farm', 'factory', 'mine', 'lab', 'factory', 'lab'], STEP = 1.05, step = g => g === 'ore' ? 1.095 : STEP;   // ore gluts fast, so digging alone won't make you rich
 export const DRIVE_COST = [0, 0, 110, 300, 700];
 // Stations are built in orbit beside planets that have none.
 export const hosted = (y, W, p) => y.stations.find(x => { const d = W.hd(x.q, x.b, p.q, p.b); return d <= 4 && y.planets.every(o => o === p || W.hd(x.q, x.b, o.q, o.b) >= d); });
@@ -46,13 +46,16 @@ export function please(m) { if (m.own || (m.std || 0) >= 4) return false; m.sg =
 export const develop = y => { const L = y.stations.filter(x => x.m.co == null); return L.length ? L.reduce((s, { m }) => s + (m.own ? Math.min(1, ((m.up?.guns || 0) + (m.up?.police || 0) + (m.up?.trade || 0)) / 6) : (m.std || 0) / 4), 0) / L.length : 0; };
 // Going through a gate costs money, less the better you know the system you're leaving. Master it and the gates are free.
 export const toll = (y, d) => { const v = develop(y); return v >= .995 ? 0 : Math.round((12 + d) * (1 - .7 * v)); };
-export const need = m => 4 + 2 * m.lvl, rent = m => 10 + 5 * m.lvl, income = (m, tech, dev = 0) => Math.round((3 + 2 * m.lvl) * (1 + dev) * (1 + .5 * (m.up?.trade || 0)) * (tech?.includes('charter') ? 1.5 : 1)), price = m => 400 + 120 * (m.lvl - 1), cost = (m, owned) => Math.round(price(m) * (1 + .3 * owned) / 10) * 10;
+export const need = m => 4 + 2 * m.lvl, rent = m => 10 + 5 * m.lvl, income = (m, tech, dev = 0) => Math.round((3 + 1.4 * m.lvl) * (1 + .6 * dev) * (1 + .25 * (m.up?.trade || 0)) * (tech?.includes('charter') ? 1.25 : 1)), price = m => 400 + 120 * (m.lvl - 1), cost = (m, owned) => Math.round(price(m) * (1 + .3 * owned) / 10) * 10;
 // Building out a station of your own.
 export const BUILD = {
   guns: { n: 'Defence guns', cost: [250, 500, 950], t: ['Hits hostile ships within 2 tiles for 6 each turn.', 'Hits within 3 tiles for 10. Takeovers take longer.', 'Hits within 3 tiles for 16. Rivals won’t try a takeover.'] },
   police: { n: 'Police post', cost: [250, 450, 800], t: ['One more patrol flies in this system, and fewer pirates.', 'Two more patrols, and pirates are rare.', 'Three more patrols, and pirates stay out.'] },
-  trade: { n: 'Trade hall', cost: [300, 600, 1100], t: ['Earns half as much again.', 'Earns twice as much.', 'Earns two and a half times as much.'] },
+  trade: { n: 'Trade hall', cost: [300, 600, 1100], t: ['Earns a quarter more.', 'Earns half as much again.', 'Earns three quarters more.'] },
 };
+// The going rate: roughly what a turn of your time is worth, from the best ship you own and what your stations bring in. Jobs, surveys and finds are priced by it.
+export const going = (ship, income = 0) => 4 + Math.min(40, .05 * ship) + .10 * income;
+export const survey = (n, rate) => Math.round(rate * (4 + .15 * n));   // for the charts of your nth system
 export const GUN = [[0, 0], [2, 6], [3, 10], [3, 16]], founding = n => 500 + 350 * n;
 export const count = c => KEYS.reduce((s, g) => s + (c[g]?.n || 0), 0);
 export function buy(P, m, g, ev, f) { const p = ask(m, g, ev, f); if (!legal(m, g) || m.stock[g] < 1 || P.cr < p || count(P.cargo) >= P.hold) return 0; P.cr -= p; m.stock[g]--; m.k[g]++; const c = P.cargo[g] ||= { n: 0, paid: 0 }; c.n++; c.paid += p; return p; }
@@ -66,11 +69,11 @@ export function trip(G, W, a, b, mv, rg) {   // rough turns from station a [syst
 }
 export function makeJobs(S, G, W, i, j, rg, rnd = Math.random, o = { pay: 1, n: 3 }) {
   const m = G[i].sys.stations[j].m; if (m.ban > S.turn) return m.jobs = []; if (m.jobs && S.turn - m.jobT < 8) return m.jobs = m.jobs.filter(x => x.by > S.turn + 1); const near = []; G.forEach((s, a) => s.sys.stations.forEach((_, b) => { if (a === i && b === j) return; const t = trip(G, W, [i, j], [a, b], 3.5, rg); if (t && t.hops <= 2) near.push({ to: [a, b], ...t }); }));
-  m.jobs = []; m.jobT = S.turn; while (m.jobs.length < o.n && near.length) { const [x] = near.splice(rnd() * near.length | 0, 1); m.jobs.push({ from: [i, j], to: x.to, hops: x.hops, pay: Math.round((7 + x.t * (2.4 + rnd() * 1.1)) * o.pay), by: S.turn + Math.ceil(x.t * 1.7) + 4 }); } return m.jobs;
+  m.jobs = []; m.jobT = S.turn; while (m.jobs.length < o.n && near.length) { const [x] = near.splice(rnd() * near.length | 0, 1); m.jobs.push({ from: [i, j], to: x.to, hops: x.hops, pay: Math.round((x.t + 1) * (o.rate ?? 6.5) * (.50 + rnd() * .22) * o.pay), by: S.turn + Math.ceil(x.t * 1.7) + 4 }); } return m.jobs;
 }
 export const eventAt = (S, i) => S.events.find(e => e.i === i)?.k;
 export function tick(S, G, rnd = Math.random) {   // one turn everywhere; returns fresh news
-  const news = []; let pay = 0; G.forEach(s => s.sys.stations.forEach(({ m }) => { if (m.own && !(S.raid && G[S.raid.at[0]].sys.stations[S.raid.at[1]].m === m)) pay += income(m, S.tech, develop(s.sys)); for (const g of KEYS) { m.k[g] *= .93; if (Math.abs(m.k[g]) < .05) m.k[g] = 0; const mk = makes(m, g), cap = mk ? 8 + 4 * m.lvl : wants(m, g) ? 0 : 3; if (m.stock[g] < cap && rnd() < (mk ? .8 : .12)) m.stock[g]++; else if (m.stock[g] > cap && rnd() < .35) m.stock[g]--; } }));
+  const news = []; let pay = 0; G.forEach(s => s.sys.stations.forEach(({ m }) => { if (m.own && !(S.raid && G[S.raid.at[0]].sys.stations[S.raid.at[1]].m === m)) pay += income(m, S.tech, develop(s.sys)); for (const g of KEYS) { m.k[g] *= .955; if (Math.abs(m.k[g]) < .05) m.k[g] = 0; const mk = makes(m, g), cap = mk ? 8 + 4 * m.lvl : wants(m, g) ? 0 : 3; if (m.stock[g] < cap && rnd() < (mk ? .8 : .12)) m.stock[g]++; else if (m.stock[g] > cap && rnd() < .35) m.stock[g]--; } }));
   S.events = S.events.filter(e => e.until > S.turn); if (S.events.length < 4 && rnd() < .28) { const free = G.map((_, i) => i).filter(i => !S.events.some(e => e.i === i)), i = free[rnd() * free.length | 0], k = Object.keys(EVENTS).filter(x => x !== 'war')[rnd() * 5 | 0]; S.events.push({ i, k, until: S.turn + 12 + (rnd() * 8 | 0) }); news.push({ i, k }); } S.P.cr += pay; return { news, pay };
 }
 export const snapshot = (m, ev, turn, tech, f) => ({ turn, bid: Object.fromEntries(KEYS.map(g => [g, legal(m, g) ? bid(m, g, ev, tech, f) : 0])), ask: Object.fromEntries(KEYS.map(g => [g, legal(m, g) && m.stock[g] ? ask(m, g, ev, f) : 0])) });

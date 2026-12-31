@@ -10,6 +10,8 @@ The first public version.
 - Five factions, wars and treaties, and a win when every faction is your ally or gone
 - Eight ship classes, a tech tree, and ports you can build
 - Technology and skills as six illustrated constellations you fly into
+- Exploring pays: surveys for first visits, something to find in every system, and technology that needs more of the galaxy seen
+- A longer game: job pay follows what your time is worth, and technology prices rise with each tier
 - Skills earned by doing, and a chance to hit that's always shown before you fire
 - Drones, auto-mining, auto-repair and auto-fight, unlocked one by one
 - Shields that light up where they're hit, and flare when they fail
