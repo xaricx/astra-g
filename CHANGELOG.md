@@ -10,6 +10,12 @@ The first public version.
 - Five factions, wars and treaties, and a win when every faction is your ally or gone
 - Eight ship classes, a tech tree, and ports you can build
 - Technology and skills as six illustrated constellations you fly into
+- Places are undiscovered until you visit, and ports offer a few jobs, all to places you know
+- Auto is a technology you unlock
+- Mission results in a banner, and a list of what you've just finished
+- You hear what's near your ship, and ports have a proper repair shop
+- Exhaust that winds into a double helix when a ship rolls
+- One look for every button, and a sunrise while the game loads
 - Exploring pays: surveys for first visits, something to find in every system, and technology that needs more of the galaxy seen
 - A longer game: job pay follows what your time is worth, and technology prices rise with each tier
 - Skills earned by doing, and a chance to hit that's always shown before you fire

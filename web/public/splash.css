@@ -15,9 +15,9 @@ h1 { margin: 0; line-height: 1 }
 body:has(#boot:not(.off)) .mark i { animation-play-state: paused }
 @keyframes rise { from { opacity: 0; transform: translateY(.22em) } }
 .tag { margin: 14px 0 0; font-size: clamp(15px, 2.1vw, 23px); color: #d3deee; text-shadow: 0 1px 8px #000 }
-#go { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(28px, 5.5vh, 56px); min-width: 230px; min-height: 60px; padding: 12px 30px; font-weight: 700; font-size: 21px; color: #03161a; text-decoration: none; background: linear-gradient(#8ffaff, #19e6f0 55%, #0fbccb); border-radius: 11px; box-shadow: 0 0 0 1px #d9feff inset, 0 6px 34px #19e6f055; transition: transform .16s, box-shadow .16s }
+#go { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(28px, 5.5vh, 56px); min-width: 230px; min-height: 60px; padding: 12px 30px; font-weight: 700; font-size: 21px; color: #07121f; text-decoration: none; background: #d6e8f7; border-radius: 9px; box-shadow: 0 0 0 1px #fff inset, 0 6px 34px #9fd6ff40; transition: transform .16s, box-shadow .16s }
 #go svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
-#go:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #fff inset, 0 10px 46px #19e6f08c }
+#go:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 0 0 1px #fff inset, 0 10px 46px #9fd6ff73 }
 #go:active { transform: translateY(1px) }
 a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
 #note { margin: 14px 0 0; color: var(--dim); font-size: 15px; text-shadow: 0 1px 6px #000 }

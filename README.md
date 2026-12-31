@@ -100,7 +100,7 @@ The warnings appear because the Windows and Mac apps aren't signed with a paid c
 4. **End your turn.** Other ships move, prices shift, and your moves come back. There's no clock, so take your time.
 5. **Jump.** Fly to a gate, open the **Map**, and pick a star inside the dashed circle.
 6. **Fight, or don't.** A red ring marks an enemy in range, with the damage you'd do and your chance to hit. Tap it to fire. Pirates often take a payment instead.
-7. **Grow.** Under **Tech**, round stars cost credits and diamonds cost skill points, which you earn by trading, exploring, fighting and finishing jobs. Buy better **Ships**, and found your own ports.
+7. **Grow.** Under **Tech**, swipe up to fly into a constellation and down to come back out. Round stars cost credits and diamonds cost skill points, which you earn by trading, exploring, fighting and finishing jobs. Buy better **Ships**, and found your own ports.
 8. **Explore.** Mapmakers pay for your first visit to every system, and better technology needs more of the galaxy seen.
 
 **Tips from old hands**
@@ -108,7 +108,7 @@ The warnings appear because the Windows and Mac apps aren't signed with a paid c
 - Patrols scan cargo. Stardust is banned in many places, and it pays well for a reason.
 - Helping one faction can annoy its enemies. If a faction dislikes you, its ports offer worse prices and fewer jobs, and its warships may attack.
 - Repair before you jump. Quiet systems are quiet because nobody patrols them.
-- Bored of a long haul? Turn on **Auto** and your ship follows its course by itself.
+- Bored of a long haul? Research **Autopilot** under Tech, and Auto flies your courses for you.
 - On a keyboard, press **?** to see every shortcut, and change any you like.
 - Lost? The square button beside **Menu** shows the whole system. Tap it again to go back.
 

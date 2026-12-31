@@ -18,7 +18,7 @@ export const TYPES = {   // icon, name, danger 0-3, reputation it earns
 };
 // One offer is a list of steps, done in order. go: be at a tile. dock: be at a port. bring: hand over goods.
 // kill: destroy marked ships. hold: stay in the system. escort: see a ship safely in. fell: knock out a port.
-export function offers({ S, G, W, T, reach, trip, rate = 8, rnd = Math.random }, i, j) {
+export function offers({ S, G, W, T, reach, trip, fresh = [], max = 5, rate = 8, rnd = Math.random }, i, j) {
   const st = G[i].sys.stations[j], f = own(st.m), rep = f == null ? 0 : S.rep[f], t = S.turn, L = [], pick = a => a[rnd() * a.length | 0], foes = f == null ? [] : S.wars.filter(w => w.a === f || w.b === f).map(w => w.a === f ? w.b : w.a); if (rep <= -60) return [];
   const near = reach.filter(k => k !== i), portsAt = (k, ok = () => 1) => G[k].sys.stations.map((x, n) => [k, n, x]).filter(p => !(p[0] === i && p[1] === j) && !p[2].m.out && ok(p[2].m, p)), all = (ok) => [i, ...near].flatMap(k => portsAt(k, ok)), tile = (k, far = 4) => { const y = G[k].sys, c = y.cells.filter(c => W.hd(...c) >= far && !y.blocked.has(W.key(...c)) && !y.field.has(W.key(...c))); return c.length ? pick(c) : null; };
   const days = to => trip([i, j], to)?.t ?? 14, pay = (n, k = 1) => Math.round((n + 1) * rate * .8 * k * (1 + .05 * (st.m.std || 0) + (rep > 0 ? rep * .003 : rep < -20 ? rep * .003 : 0)));
@@ -39,15 +39,15 @@ export function offers({ S, G, W, T, reach, trip, rate = 8, rnd = Math.random },
     raid: () => { const e = pick(foes), k = pick([i, ...near].filter(k => holders(G[k].sys).includes(e))); if (k != null) add('raid', 15, [{ k: 'kill', i: k, who: 'convoy', foe: e, n: 2, x: 0 }], { k: 2, foe: e }); },
     siege: () => { const e = pick(foes), p = pick(all((m) => own(m) === e)); if (p) add('siege', 24, [{ k: 'fell', to: [p[0], p[1]] }], { k: 3, foe: e }); },
     block: () => { const e = pick(foes); if (e != null) add('block', 6, [{ k: 'kill', i, who: 'warship', foe: e, n: 1, x: 0 }], { k: 2, foe: e }); },
-    survey: () => { const k = pick(near); if (k == null) return; const a = [0, 1, 2].map(() => tile(k, 5)).filter(Boolean); if (a.length > 2) add('survey', 17, a.map(at => ({ k: 'go', i: k, at, r: 1 })), { k: 1.1 }); },
+    survey: () => { const k = pick(fresh.length && rnd() < .7 ? fresh : near) ?? pick(fresh); if (k == null) return; const a = [0, 1, 2].map(() => tile(k, 5)).filter(Boolean); if (a.length > 2) add('survey', 17, a.map(at => ({ k: 'go', i: k, at, r: 1 })), { k: 1.1 }); },
     spy: () => { const p = pick(all((m) => { const o = own(m); return o != null && o !== f && (foes.includes(o) || S.rep[o] < 0); })); if (p) add('spy', days(p) + 2, [{ k: 'go', i: p[0], at: [p[2].q, p[2].b], r: 2, near: [p[0], p[1]] }, { k: 'dock', to: [i, j] }], { k: 1.4, foe: own(p[2].m) }); },
     salvage: () => { const k = pick([i, ...near]), at = tile(k, 5); if (at) add('salvage', k === i ? 6 : 13, [{ k: 'go', i: k, at, r: 0, wreck: 1 }, { k: 'dock', to: [i, j] }], { k: 1.1 }); },
     rescue: () => { const k = pick([i, ...near]), at = tile(k, 6); if (at) add('rescue', k === i ? 6 : 12, [{ k: 'go', i: k, at, r: 0, stray: 1 }, { k: 'dock', to: [i, j] }], { k: 1.2 }); },
   };
   // people who like you trust you with more; people who don't, offer little
   let kinds = f == null ? ['express', 'people', 'supply', 'ore', 'smuggle', 'salvage', 'rescue', 'bounty', 'survey'] : ['express', 'people', 'supply', 'relief', 'relief', 'ore', 'patrol', 'bounty', 'survey', 'salvage', 'rescue', ...(st.m.law < 2 ? ['smuggle'] : []), ...(rep >= 8 || foes.length ? ['escort', 'defend', 'spy'] : []), ...(foes.length ? ['raid', 'block', 'raid', 'spy'] : []), ...(rep >= 20 ? ['base', ...(foes.length ? ['siege'] : [])] : [])];
-  if (rep <= -20) kinds = ['supply', 'ore', 'express', 'patrol']; const want = rep <= -20 ? 2 : f == null ? 3 : rep >= 20 ? 5 : 4; for (let q = 0; q < 24 && L.length < want && kinds.length; q++) { const k = pick(kinds); kinds = kinds.filter(x => x !== k); MAKE[k]?.(); }
-  if (!near.length) { /* nowhere to go yet: local work only */ }
+  if (rep <= -20) kinds = ['supply', 'ore', 'express', 'patrol']; const want = max; for (let q = 0; q < 24 && L.length < want && kinds.length; q++) { const k = pick(kinds); kinds = kinds.filter(x => x !== k); MAKE[k]?.(); }
+  if (L.length && L.every(m => TYPES[m.type][2] > 0)) { const k = L.length; MAKE[fresh.length ? 'survey' : 'express'](); if (L.length > k) L.splice(0, 1); }   // always something for a quiet life
   return L;
 }
 // What a faction asks before it signs. With an ally of yours on the other side, it's peace they want.

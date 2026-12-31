@@ -68,7 +68,7 @@ export function trip(G, W, a, b, mv, rg) {   // rough turns from station a [syst
   const m = W.reach(G, a[0], rg); if (!m.has(b[0])) return null; let hops = 0; for (let i = b[0]; m.get(i) != null; i = m.get(i)) hops++; const out = Math.min(...G[a[0]].sys.gates.map(g => leg(G[a[0]], A, g))), inn = Math.min(...G[b[0]].sys.gates.map(g => leg(G[b[0]], g, B))); return { t: Math.ceil(out / mv) + Math.ceil(inn / mv) + hops * 1 + (hops - 1) * 2, hops };
 }
 export function makeJobs(S, G, W, i, j, rg, rnd = Math.random, o = { pay: 1, n: 3 }) {
-  const m = G[i].sys.stations[j].m; if (m.ban > S.turn) return m.jobs = []; if (m.jobs && S.turn - m.jobT < 8) return m.jobs = m.jobs.filter(x => x.by > S.turn + 1); const near = []; G.forEach((s, a) => s.sys.stations.forEach((_, b) => { if (a === i && b === j) return; const t = trip(G, W, [i, j], [a, b], 3.5, rg); if (t && t.hops <= 2) near.push({ to: [a, b], ...t }); }));
+  const m = G[i].sys.stations[j].m; if (m.ban > S.turn) return m.jobs = []; if (m.jobs && S.turn - m.jobT < 8) return m.jobs = m.jobs.filter(x => x.by > S.turn + 1 && (!o.ok || o.ok(x.to[0]))).slice(0, o.n); const near = []; G.forEach((s, a) => s.sys.stations.forEach((_, b) => { if (a === i && b === j || o.ok && !o.ok(a)) return; const t = trip(G, W, [i, j], [a, b], 3.5, rg); if (t && t.hops <= 2) near.push({ to: [a, b], ...t }); }));
   m.jobs = []; m.jobT = S.turn; while (m.jobs.length < o.n && near.length) { const [x] = near.splice(rnd() * near.length | 0, 1); m.jobs.push({ from: [i, j], to: x.to, hops: x.hops, pay: Math.round((x.t + 1) * (o.rate ?? 6.5) * (.50 + rnd() * .22) * o.pay), by: S.turn + Math.ceil(x.t * 1.7) + 4 }); } return m.jobs;
 }
 export const eventAt = (S, i) => S.events.find(e => e.i === i)?.k;
