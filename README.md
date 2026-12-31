@@ -48,22 +48,43 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
 - **A globe of technology** to spin and explore, from bigger holds to engines that jump without a gate
 - **Ports you found yourself**, then build up and defend
+- **Ships with character**, that bank, corkscrew and barrel-roll between the stars
+- **Soft, unhurried sound**, made entirely in code, with no music to turn off
 
 ## 🚀 Download
 
-| Your device | Get it | First launch |
-| --- | --- | --- |
-| **Android** 7 or later | [**Astra-G-Android.apk**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Android.apk) | Open the file. If Android asks, allow your browser to install apps, then tap Install. |
-| **Windows** 10 or 11, 64-bit | [**Astra-G-Windows.exe**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Windows.exe) | Nothing to install, just double-click. If Windows warns you, choose **More info**, then **Run anyway**. |
-| **Mac**, Apple silicon | [**Astra-G-Mac-arm64.zip**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Mac-arm64.zip) | Unzip and open it. When macOS stops it, go to **System Settings > Privacy & Security** and choose **Open Anyway**. |
-| **Mac**, Intel | [**Astra-G-Mac-x64.zip**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Mac-x64.zip) | Same as above. |
-| **Ubuntu** 22.04 or later, 64-bit | [**Astra-G-Linux.deb**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.deb) | Open it with App Center, or run `sudo apt install ./Astra-G-Linux.deb`. Astra-G then appears among your apps. |
-| **Other Linux**, 64-bit | [**Astra-G-Linux.AppImage**](https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.AppImage) | Nothing to install. Allow it to run (`chmod +x Astra-G-Linux.AppImage`), then double-click. Some systems need the `libfuse2` package. |
-| **iPhone, iPad** | The web version | [Host it](#-run-your-own-port), open it in Safari, then use **Share > Add to Home Screen**. |
+<table align="center">
+<tr>
+<td align="center" width="190"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Windows.exe"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/windows11/windows11-original.svg" width="68" height="68" alt="Windows"></a><br><b>Windows</b><br><sub>10 or 11, 64-bit</sub></td>
+<td align="center" width="190"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/apple/ffffff"><img src="https://cdn.simpleicons.org/apple/111111" width="60" height="68" alt="Mac"></picture><br><b>Mac</b><br><sub>Apple silicon or Intel</sub></td>
+<td align="center" width="190"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.deb"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/linux/linux-original.svg" width="68" height="68" alt="Linux"></a><br><b>Linux</b><br><sub>Ubuntu 22.04 or later, and others</sub></td>
+<td align="center" width="190"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Android.apk"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/android/android-original.svg" width="68" height="68" alt="Android"></a><br><b>Android</b><br><sub>7 or later</sub></td>
+<td align="center" width="190"><a href="#-run-your-own-port"><img src="docs/media/browser.svg" width="68" height="68" alt="Web browser"></a><br><b>Any browser</b><br><sub>iPhone and iPad too</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Windows.exe"><b>Download&nbsp;.exe</b></a></td>
+<td align="center"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Mac-arm64.zip"><b>Apple&nbsp;silicon</b></a><br><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Mac-x64.zip"><b>Intel</b></a></td>
+<td align="center"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.deb"><b>Ubuntu&nbsp;.deb</b></a><br><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Linux.AppImage"><b>AppImage</b></a></td>
+<td align="center"><a href="https://github.com/xaricx/astra-g/releases/latest/download/Astra-G-Android.apk"><b>Download&nbsp;.apk</b></a></td>
+<td align="center"><a href="#-run-your-own-port"><b>Host&nbsp;it&nbsp;yourself</b></a></td>
+</tr>
+</table>
+
+<details>
+<summary><b>The first time you open it</b></summary>
+
+- **Windows:** there's nothing to install, just double-click. If Windows warns you, choose **More info**, then **Run anyway**.
+- **Mac:** unzip and open it. When macOS stops it, go to **System Settings > Privacy & Security** and choose **Open Anyway**.
+- **Ubuntu:** open the `.deb` with App Center, or run `sudo apt install ./Astra-G-Linux.deb`.
+- **Other Linux:** allow the AppImage to run (`chmod +x Astra-G-Linux.AppImage`), then double-click. Some systems need the `libfuse2` package.
+- **Android:** open the file. If Android asks, allow your browser to install apps, then tap Install.
+- **iPhone and iPad:** open the web version in Safari, then use **Share > Add to Home Screen**.
 
 The warnings appear because the Windows and Mac apps aren't signed with a paid certificate. Each download has a `.sha256` file beside it on the [releases page](https://github.com/xaricx/astra-g/releases) if you'd like to check that it arrived intact.
 
-Your game saves by itself, on your device. On Windows the saves sit in an `Astra-G Saves` folder beside the program, so you can carry both on a USB stick.
+</details>
+
+**One life, one galaxy.** There are no save slots and nothing to load. Close the game whenever you like, and it carries on from exactly where you left it. Lose your last ship and it's over, so fly like you mean it. On Windows, the game's state sits in an `Astra-G Game State` folder beside the program, so you can carry both on a USB stick.
 
 ## 🧭 Flight school
 
@@ -83,6 +104,8 @@ Your game saves by itself, on your device. On Windows the saves sit in an `Astra
 - Helping one faction can annoy its enemies. If a faction dislikes you, its ports offer worse prices and fewer jobs, and its warships may attack.
 - Repair before you jump. Quiet systems are quiet because nobody patrols them.
 - Bored of a long haul? Turn on **Auto** and your ship follows its course by itself.
+- On a keyboard, press **?** to see every shortcut, and change any you like.
+- Lost? The square button beside **Menu** shows the whole system. Tap it again to go back.
 
 ## 🐳 Run your own port
 
@@ -108,7 +131,7 @@ The game is plain JavaScript and WebGL 2, with no framework, no libraries and no
 
 ## 📜 The fine print
 
-**Privacy.** The game never connects to anything. Saves stay on your device.
+**Privacy.** The game never connects to anything. Your game stays on your device.
 
 **How it was made.** Designed and directed by Aric. The code, models and artwork were made with the help of Claude, an AI model from Anthropic.
 

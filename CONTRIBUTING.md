@@ -20,13 +20,14 @@ Open http://localhost:8000/game/, edit a file, and reload. There's nothing to in
 | `models.js`, `fleets.js`, `ports.js`, `gates.js` | 3D models, all made in code |
 | `gl.js`, `sprites.js` | The WebGL renderer and its effects |
 | `globe.js` | The technology globe |
+| `sound.js`, `keys.js` | Sounds, all made in code, and the keyboard shortcuts |
 | `boot.js` | The loading screen and its remarks. New ones are welcome. |
 
 ## Before you open a pull request
 
 - Run `node scripts/build-sw.mjs` if you changed anything in `web/public`. The checks fail without it.
 - Play a few turns on a phone-sized screen and on a large one.
-- Make sure an older save still loads. Fill in missing values instead of assuming they're there.
+- Make sure a game started on an older version still carries on. Fill in missing values instead of assuming they're there.
 - The game makes no network requests and uses no outside libraries. Please keep it that way.
 - Ships, names and art must be original. Nothing from other games, films or shows.
 

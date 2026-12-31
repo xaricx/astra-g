@@ -20,7 +20,7 @@ import java.util.Map;
 
 /** Shows the game full screen from files inside the app. Nothing is ever fetched from the network. */
 public class MainActivity extends Activity {
-    // An address reserved for files bundled with apps. Saves are kept under it, so it must never change.
+    // An address reserved for files bundled with apps. The game's state is kept under it, so it must never change.
     private static final String HOST = "appassets.androidplatform.net";
     private static final Map<String, String> TYPES = new HashMap<>();
 
@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
             return !HOST.equals(r.getUrl().getHost());
         }
 
-        // Android may stop the web view to free memory. The game saves after every action, so just open it again.
+        // Android may stop the web view to free memory. The game keeps its state after every action, so just open it again.
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
             web = null;

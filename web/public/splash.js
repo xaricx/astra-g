@@ -3,8 +3,9 @@ import { create, TILT } from './game/gl.js';
 import { build, milky } from './game/sprites.js';
 import { ship } from './game/fleets.js';
 import { rng, planet } from './game/worlds.js';
+import { VERSION, BUILD } from './game/version.js';
 
-const $ = id => document.getElementById(id), body = document.body, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = id => document.getElementById(id); $('v').textContent = `v${VERSION} ${BUILD}`; const body = document.body, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 try { if (localStorage.getItem('star-routes-1')) { $('goT').textContent = 'Continue'; $('note').hidden = false; } } catch { }
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { });
 
@@ -60,7 +61,7 @@ function draw(t) {
   R.flush(); if (!body.classList.contains('lit')) { body.classList.add('lit'); boot?.done(); setTimeout(warm, 900); }
 }
 // While the title is up, fetch the game's files and get the graphics card ready, so that starting is quick.
-let warmed = false; function warm() { if (warmed) return; warmed = true; for (const f of ['main', 'boot', 'platform', 'ports', 'gates', 'icons', 'missions', 'faces', 'globe', 'stats', 'trade', 'rules', 'corps']) { const l = document.createElement('link'); l.rel = f === 'boot' ? 'preload' : 'modulepreload'; if (f === 'boot') l.as = 'script'; l.href = `game/${f}.js`; document.head.append(l); } R.warm(); }
+let warmed = false; function warm() { if (warmed) return; warmed = true; for (const f of ['main', 'boot', 'platform', 'ports', 'gates', 'icons', 'missions', 'faces', 'globe', 'sound', 'keys', 'stats', 'trade', 'rules', 'corps']) { const l = document.createElement('link'); l.rel = f === 'boot' ? 'preload' : 'modulepreload'; if (f === 'boot') l.as = 'script'; l.href = `game/${f}.js`; document.head.append(l); } R.warm(); }
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; draw(clock); requestAnimationFrame(frame); }
 
 $('go').addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || leaving) return; e.preventDefault(); leaving = performance.now(); boot?.done(); body.classList.add('away'); const quick = still || !body.classList.contains('lit'); setTimeout(() => body.classList.add('dark'), quick ? 0 : 420); setTimeout(() => { location.href = $('go').href; }, quick ? 60 : 640); });

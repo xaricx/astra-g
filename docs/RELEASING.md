@@ -8,7 +8,7 @@
 sh scripts/make-android-key.sh
 ```
 
-It asks for a password and saves the key outside this folder. If the [GitHub command line tool](https://cli.github.com) is signed in, it offers to store the key for automatic builds. Otherwise add two secrets under **Settings > Secrets and variables > Actions**: `ANDROID_KEYSTORE_BASE64` (from `base64 -w0 release.jks`) and `ANDROID_KEYSTORE_PASSWORD`. Never commit the key.
+It asks for a password and writes the key outside this folder. If the [GitHub command line tool](https://cli.github.com) is signed in, it offers to store the key for automatic builds. Otherwise add two secrets under **Settings > Secrets and variables > Actions**: `ANDROID_KEYSTORE_BASE64` (from `base64 -w0 release.jks`) and `ANDROID_KEYSTORE_PASSWORD`. Never commit the key.
 
 **App ID.** It's `io.github.xaricx.astrag`. It can't change once people have installed the app, so if you'd rather use a domain you own, change it now in `android/app/build.gradle`, `desktop/package.json` and `fdroid/`.
 
@@ -46,4 +46,4 @@ Read the [inclusion policy](https://f-droid.org/docs/Inclusion_Policy/) before y
 2. Copy the file in `fdroid/` to `metadata/`, and set `commit:` to the full commit hash of your release
 3. Open a merge request, and say plainly that the game was made with the help of AI
 
-F-Droid builds the app from source and signs it with its own key. Someone who installed your APK has to uninstall it, and lose their saves, before switching to F-Droid's.
+F-Droid builds the app from source and signs it with its own key. Someone who installed your APK has to uninstall it, and lose their game, before switching to F-Droid's.

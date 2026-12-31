@@ -1,0 +1,7 @@
+// Keyboard shortcuts: what each one does, and the key it starts on. Players can change them in Preferences.
+export const KEYS = [['back', 'Cancel or go back', 'escape'], ['main', 'Main button', ' '], ['end', 'End turn', 'e'], ['auto', 'Auto on or off', 'a'], ['map', 'Star map', 'm'], ['ships', 'Ships', 's'], ['tech', 'Technology', 't'], ['news', 'News', 'n'], ['jobs', 'Missions', 'j'], ['next', 'Next ship', 'tab'], ['center', 'Center on my ship', 'f'], ['over', 'Overview', 'z'], ['in', 'Zoom in', '+'], ['out', 'Zoom out', '-'], ['repair', 'Repair', 'r'], ['help', 'Show all shortcuts', '?']];
+const NAMES = { escape: 'Esc', ' ': 'Space', tab: 'Tab', enter: 'Enter', backspace: 'Backspace', delete: 'Delete', arrowleft: '←', arrowright: '→', arrowup: '↑', arrowdown: '↓', '-': '−' };
+export const label = k => !k ? 'None' : NAMES[k] || (k.length === 1 ? k.toUpperCase() : k[0].toUpperCase() + k.slice(1)), keyOf = (own, id) => own?.[id] !== undefined ? own[id] : KEYS.find(k => k[0] === id)[2];
+export const find = (own, key) => KEYS.find(([id]) => keyOf(own, id) === key || id === 'main' && key === 'enter' || id === 'in' && key === '=' && keyOf(own, id) === '+')?.[0];
+// Gives a key to an action. If something else was using it, that one is left without.
+export function assign(own, id, key) { const was = KEYS.find(([o]) => o !== id && keyOf(own, o) === key)?.[0]; if (was) own[was] = ''; own[id] = key; return was; }

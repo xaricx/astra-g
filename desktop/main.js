@@ -2,8 +2,8 @@
 const { app, BrowserWindow, Menu, protocol, session } = require('electron'), fs = require('fs'), path = require('path');
 const GAME = app.isPackaged ? path.join(process.resourcesPath, 'game') : path.join(__dirname, '..', 'web', 'public', 'game');
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
-// The Windows version keeps its saves in a folder beside the program, so the two can be moved together.
-const beside = process.env.PORTABLE_EXECUTABLE_DIR; if (beside) { const d = path.join(beside, 'Astra-G Saves'); try { fs.mkdirSync(d, { recursive: true }); fs.accessSync(d, fs.constants.W_OK); app.setPath('userData', d); } catch { } }
+// The Windows version keeps the game's state in a folder beside the program, so the two can be moved together.
+const beside = process.env.PORTABLE_EXECUTABLE_DIR; if (beside) { const d = path.join(beside, 'Astra-G Game State'); try { fs.mkdirSync(d, { recursive: true }); fs.accessSync(d, fs.constants.W_OK); app.setPath('userData', d); } catch { } }
 for (const x of ['disable-component-update', 'disable-background-networking', 'disable-domain-reliability', 'no-pings']) app.commandLine.appendSwitch(x);   // the browser inside would otherwise look for its own updates
 app.on('session-created', s => { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); s.setSpellCheckerDictionaryDownloadURL('game://none/'); });   // or a new profile fetches a spelling dictionary
 protocol.registerSchemesAsPrivileged([{ scheme: 'game', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
