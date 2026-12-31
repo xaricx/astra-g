@@ -15,7 +15,9 @@ The first public version.
 - Shields that light up where they're hit, and flare when they fail
 - Insurance, and five special items to find
 - Planets and ports that grow as you come near
-- Auto-zoom, an Overview button, and keyboard shortcuts you can change
+- Auto-zoom that frames whatever matters most right now: your reach, a leg of a trip, or a whole fight
+- Preferences in tabs
+- An Overview button, and keyboard shortcuts you can change
 - Ships rest at their own angles, bank into turns and show off now and then
 - Sound: weapons, shields, trade, travel and a quiet ship's hum
 - God mode for testing: a separate game with endless credits and skill points, any ship, and scenes to jump to. Tap the version number seven times.

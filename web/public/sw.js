@@ -1,5 +1,5 @@
 // Made by scripts/build-sw.mjs. Don't edit by hand.
-const VERSION = 'astra-g-9c00f1eb8a28';
+const VERSION = 'astra-g-f62c36e610a7';
 const FILES = [
  "./",
  "./game/",
