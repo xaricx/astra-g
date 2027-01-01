@@ -7,7 +7,7 @@ import { VERSION, BUILD } from './game/version.js';
 
 const $ = id => document.getElementById(id); $('v').textContent = `v${VERSION} ${BUILD}`; const body = document.body, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 try { if (localStorage.getItem('star-routes-1')) { $('goT').textContent = 'Continue'; $('note').hidden = false; } } catch { }
-if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { }); if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.ready.then(r => r.active?.postMessage({ running: BUILD })).catch(() => { });
 
 let R, atlas, FR, band, neb, world, VW, VH, leaving = 0, last = 0, clock = 0, U = 1;
 const cT = Math.cos(TILT), sT = Math.sin(TILT), SUN = [-.62, -.42, .66], models = {};

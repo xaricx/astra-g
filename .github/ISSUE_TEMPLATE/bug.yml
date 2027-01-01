@@ -15,4 +15,4 @@ body:
     attributes: { label: Device and browser, placeholder: 'Pixel 8, Android 16. Or: Windows 11, Firefox 146' }
   - type: input
     id: turn
-    attributes: { label: Game version and turn, placeholder: '0.1.0, turn 48' }
+    attributes: { label: Game version and turn, placeholder: '0.1.1 a6f77e, turn 48' }

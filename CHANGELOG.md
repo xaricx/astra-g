@@ -2,7 +2,15 @@
 
 Newest first. Version numbers follow [Semantic Versioning](https://semver.org).
 
-## 0.1.0 (unreleased)
+## 0.1.1
+
+- Every build now has its own version number
+- The shipyard has its own tab at every port, with a picture, the main numbers and the price of each ship
+- Fixed: on a tablet, the bottom bar covered the buy button in the ship view
+- Fixed: on a course, End turn flew up to three turns in one go without Auto. One press is one turn
+- The web version looks for a newer build seconds after you start, and every five minutes. It tells you when it has updated, and Menu has a button to check
+
+## 0.1.0
 
 The first public version.
 
@@ -43,13 +51,13 @@ The first public version.
 - Fixed: the planet no longer slides up and down as you go from one to the next
 - Docking up close: ships shrink to almost nothing beside a port, some ports reach out with an arm and take hold, others have a small lit pad, and the camera goes in until the station fills the view
 - No grid lines where a planet or the sun blocks the way
-- The web version checks its own server for a newer build every ten minutes, and offers to reload
+- The web version checks its own server for a newer build, and offers to reload
 - Fixed: on tablets, docking with the News or Missions list open could leave the screen blank
 - Trade, Jobs, Outfit and Manage are all the same height, so nothing jumps when you switch
 - News banners sit above the port buttons instead of pushing them around
 - Fixed: nothing was drawn properly near a pirate station, so its fights showed no shots
 - Warp in one press from a mission, a port or the star map, even from a dock or with no moves left
-- Fewer clicks: ports open when you arrive, Fly on skips ahead, Go takes you to any star, and jobs set your course
+- Fewer clicks: ports open when you arrive, Go takes you to any star, and jobs set your course
 - Fuller shelves at every port, and a Fill hold button
 - Mission progress and results in a banner, and a list of what you've just finished
 - You hear what's near your ship, and ports have a proper repair shop

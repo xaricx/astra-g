@@ -22,7 +22,7 @@ It asks for a password and writes the key outside this folder. If the [GitHub co
 
 1. `node scripts/set-version.mjs 0.2.0`
 2. Fill in `CHANGELOG.md` and the new file in `fastlane/metadata/android/en-US/changelogs/`
-3. Commit, then `git tag v0.2.0 && git push && git push --tags`. For 0.1.0, skip step 1.
+3. Commit, then `git tag v0.2.0 && git push && git push --tags`.
 4. When the Release workflow finishes, open the draft on the releases page, try the downloads, and publish it
 
 The README's download links always point to the newest published release.
