@@ -46,7 +46,10 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 | <img src="docs/media/planet.jpg" alt="A ringed gas giant up close, with what a station there would make and need" width="430"> | <img src="docs/media/fleet.gif" alt="Flagships of the five factions, turning" width="430"> |
 
 - **Five factions** with their own ships, ports, gates and opinions of you
-- **Stories to follow,** with choices that stick. The first begins with a free crate that purrs
+- **Stories to follow,** with choices that stick. Gates are going dark one by one, and somebody is closing them on purpose. Meanwhile there’s a parcel that would rather not be delivered, a country founded over a tea machine, and a goat. Thirteen in all, and more to come
+
+  <img src="docs/media/story.jpg" alt="A story card over the star system: a man in a false moustache wants a pilot, and there’s a picture of a goat running from a safe" width="800">
+
 - **Nineteen kinds of job**, from parcels and rescues to escorts, sieges and peace talks
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
 - **A sky of technology.** Six engraved constellations, from bigger holds to engines that jump without a gate

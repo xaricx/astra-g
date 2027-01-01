@@ -19,6 +19,10 @@ The first public version.
 - Every camera move runs on one steady clock and eases in and out, mouse wheel included
 - Tapping a station, gate, signal or ship picks it even when zoomed far out
 - The sky chart shows only points of light until you fly into a constellation
+- The Silent Gates, part one of the main story: gates are going dark, one by one, and somebody is closing them on purpose
+- Eleven more stories, each starting at a different port: a parcel that would rather not be delivered, a country founded over a tea machine, a robbery with a goat, a ship lost for forty years, and others. Most can end in more than one way
+- Rumors: ports tell you who’s looking for a captain. They’re listed under Missions and marked on the star map
+- Gates can go dark. You can’t leave by a dark gate, or arrive at one
 - Stories: a new kind of mission that sits at the top of the log, with chapters and choices. The first one is Fluffles
 - Finish it and a fluffle of your own comes along. Show it to a pirate or a patrol, and they’ll let you go
 - Ships have short weapon mounts instead of wings, and you can see which weapons they carry. Orbital Combine ships have upright solar panels
@@ -41,6 +45,7 @@ The first public version.
 - No grid lines where a planet or the sun blocks the way
 - The web version checks its own server for a newer build every ten minutes, and offers to reload
 - Fixed: on tablets, docking with the News or Missions list open could leave the screen blank
+- Trade, Jobs, Outfit and Manage are all the same height, so nothing jumps when you switch
 - News banners sit above the port buttons instead of pushing them around
 - Fixed: nothing was drawn properly near a pirate station, so its fights showed no shots
 - Warp in one press from a mission, a port or the star map, even from a dock or with no moves left
