@@ -28,9 +28,10 @@ export const econOf = type => PLANET[type];
 export function open(s, st, j) {   // set up one station's market
     const r = rng(s.seed + j * 77 + 5), p = st.orbit || s.sys.planets[j] || s.sys.planets[0]; let econ = PLANET[p.type]; const first = s.sys.stations[0].m; if (!st.orbit && j && first && first.econ === econ) econ = { farm: 'factory', factory: 'lab', mine: 'farm', lab: 'mine' }[econ];
     if (!st.orbit && j > 1) { const used = s.sys.stations.slice(0, j).map(x => x.m.econ), free = Object.keys(ECON).filter(k => !used.includes(k)); if (free.length) econ = free[r() * free.length | 0]; }
-    const E = ECON[econ], m = st.m = { econ, law: s.i ? (r() < .28 ? 0 : r() < .5 ? 1 : 2) : 1, lvl: 1, grow: 0, own: false, k: {}, stock: {}, noise: {}, seen: null }; for (const g of KEYS) { m.k[g] = 0; m.noise[g] = .88 + r() * .24; m.stock[g] = E.makes.includes(g) ? 7 + (r() * 5 | 0) : E.wants.includes(g) ? 0 : r() * 4 | 0; }
+    const E = ECON[econ], m = st.m = { econ, law: s.i ? (r() < .28 ? 0 : r() < .5 ? 1 : 2) : 1, lvl: 1, grow: 0, own: false, k: {}, stock: {}, noise: {}, seen: null }; for (const g of KEYS) { m.k[g] = 0; m.noise[g] = .88 + r() * .24; m.stock[g] = Math.round(roomFor(m, g) * (.6 + r() * .4)); }
 }
 export function setup(G) { G.forEach(s => s.sys.stations.forEach((st, j) => open(s, st, j))); }
+export const roomFor = (m, g) => { const b = { water: 40, food: 36, ore: 30, medicine: 22, machines: 20, robots: 16, arms: 14, dust: 8 }[g]; return Math.round(makes(m, g) ? b * (1 + .35 * (m.lvl - 1)) : wants(m, g) ? 0 : b * .3); };
 export const makes = (m, g) => ECON[m.econ].makes.includes(g), wants = (m, g) => ECON[m.econ].wants.includes(g);
 // Contraband only changes hands where the law looks away: weapons at relaxed ports, stardust only at lawless ones.
 export const legal = (m, g) => m.own || !GOODS[g].bad || m.law === 0 || g === 'arms' && m.law === 1;
@@ -73,7 +74,7 @@ export function makeJobs(S, G, W, i, j, rg, rnd = Math.random, o = { pay: 1, n: 
 }
 export const eventAt = (S, i) => S.events.find(e => e.i === i)?.k;
 export function tick(S, G, rnd = Math.random) {   // one turn everywhere; returns fresh news
-  const news = []; let pay = 0; G.forEach(s => s.sys.stations.forEach(({ m }) => { if (m.own && !(S.raid && G[S.raid.at[0]].sys.stations[S.raid.at[1]].m === m)) pay += income(m, S.tech, develop(s.sys)); for (const g of KEYS) { m.k[g] *= .955; if (Math.abs(m.k[g]) < .05) m.k[g] = 0; const mk = makes(m, g), cap = mk ? 8 + 4 * m.lvl : wants(m, g) ? 0 : 3; if (m.stock[g] < cap && rnd() < (mk ? .8 : .12)) m.stock[g]++; else if (m.stock[g] > cap && rnd() < .35) m.stock[g]--; } }));
+  const news = []; let pay = 0; G.forEach(s => s.sys.stations.forEach(({ m }) => { if (m.own && !(S.raid && G[S.raid.at[0]].sys.stations[S.raid.at[1]].m === m)) pay += income(m, S.tech, develop(s.sys)); for (const g of KEYS) { m.k[g] *= .955; if (Math.abs(m.k[g]) < .05) m.k[g] = 0; const cap = roomFor(m, g); if (m.stock[g] < cap) { const q = cap / 14; m.stock[g] = Math.min(cap, m.stock[g] + (q | 0) + (rnd() < q % 1 ? 1 : 0)); } else if (m.stock[g] > cap && rnd() < .35) m.stock[g]--; } }));
   S.events = S.events.filter(e => e.until > S.turn); if (S.events.length < 4 && rnd() < .28) { const free = G.map((_, i) => i).filter(i => !S.events.some(e => e.i === i)), i = free[rnd() * free.length | 0], k = Object.keys(EVENTS).filter(x => x !== 'war')[rnd() * 5 | 0]; S.events.push({ i, k, until: S.turn + 12 + (rnd() * 8 | 0) }); news.push({ i, k }); } S.P.cr += pay; return { news, pay };
 }
 export const snapshot = (m, ev, turn, tech, f) => ({ turn, bid: Object.fromEntries(KEYS.map(g => [g, legal(m, g) ? bid(m, g, ev, tech, f) : 0])), ask: Object.fromEntries(KEYS.map(g => [g, legal(m, g) && m.stock[g] ? ask(m, g, ev, f) : 0])) });

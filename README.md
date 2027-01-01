@@ -95,10 +95,10 @@ The warnings appear because the Windows and Mac apps aren't signed with a paid c
 **Your goal:** make every faction your ally, or make it history.
 
 1. **Move.** Tap a tile in the outlined area to fly there. Double-tap a faraway tile to set a course and go. Drag to look around, and pinch or scroll to zoom.
-2. **Dock and trade.** Fly onto a port, then open **Trade**. Buy what's made there, because it's cheap, and sell where it's wanted.
+2. **Dock and trade.** Fly onto a port and it opens: **Trade**, **Jobs** and **Outfit** are tabs. Buy what's made there, because it's cheap, and sell where it's wanted.
 3. **Take a job.** **Jobs** at a port pay better than small-time trading, and they show a faction whose side you're on.
-4. **End your turn.** Other ships move, prices shift, and your moves come back. There's no clock, so take your time.
-5. **Jump.** Fly to a gate, open the **Map**, and pick a star inside the dashed circle.
+4. **End your turn.** Other ships move, prices shift, and your moves come back. There's no clock, so take your time. On a course, the button says **Fly on** and skips ahead until something needs you.
+5. **Jump.** Open the **Map**, pick a star, and tap **Go**. Your ship flies to the gate and jumps.
 6. **Fight, or don't.** A red ring marks an enemy in range, with the damage you'd do and your chance to hit. Tap it to fire. Pirates often take a payment instead.
 7. **Grow.** Under **Tech**, swipe up to fly into a constellation and down to come back out. Round stars cost credits and diamonds cost skill points, which you earn by trading, exploring, fighting and finishing jobs. Buy better **Ships**, and found your own ports.
 8. **Explore.** Mapmakers pay for your first visit to every system, and better technology needs more of the galaxy seen.

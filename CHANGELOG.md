@@ -12,7 +12,9 @@ The first public version.
 - Technology and skills as six illustrated constellations you fly into
 - Places are undiscovered until you visit, and ports offer a few jobs, all to places you know
 - Auto is a technology you unlock
-- Mission results in a banner, and a list of what you've just finished
+- Fewer clicks: ports open when you arrive, Fly on skips ahead, Go takes you to any star, and jobs set your course
+- Fuller shelves at every port, and a Fill hold button
+- Mission progress and results in a banner, and a list of what you've just finished
 - You hear what's near your ship, and ports have a proper repair shop
 - Exhaust that winds into a double helix when a ship rolls
 - One look for every button, and a sunrise while the game loads
