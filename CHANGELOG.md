@@ -12,6 +12,14 @@ The first public version.
 - Technology and skills as six illustrated constellations you fly into
 - Places are undiscovered until you visit, and ports offer a few jobs, all to places you know
 - Auto is a technology you unlock
+- Planets drift to size as you come and go, and hang large behind the stations near them
+- Ships leave through gates as a beam of light, and arrive the same way
+- Pathfinder: arrows to stations, gates, missions and signals off the screen
+- Waypoints count down, and the camera notices what matters without waiting for your next turn
+- Every camera move runs on one steady clock and eases in and out, mouse wheel included
+- Tapping a station, gate, signal or ship picks it even when zoomed far out
+- The sky chart shows only points of light until you fly into a constellation
+- Warp in one press from a mission, a port or the star map, even from a dock or with no moves left
 - Fewer clicks: ports open when you arrive, Fly on skips ahead, Go takes you to any star, and jobs set your course
 - Fuller shelves at every port, and a Fill hold button
 - Mission progress and results in a banner, and a list of what you've just finished
