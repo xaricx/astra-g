@@ -46,6 +46,7 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 | <img src="docs/media/planet.jpg" alt="A ringed gas giant up close, with what a station there would make and need" width="430"> | <img src="docs/media/fleet.gif" alt="Flagships of the five factions, turning" width="430"> |
 
 - **Five factions** with their own ships, ports, gates and opinions of you
+- **Stories to follow,** with choices that stick. The first begins with a free crate that purrs
 - **Nineteen kinds of job**, from parcels and rescues to escorts, sieges and peace talks
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
 - **A sky of technology.** Six engraved constellations, from bigger holds to engines that jump without a gate

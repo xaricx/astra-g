@@ -1,5 +1,5 @@
 // Made by scripts/build-sw.mjs. Don't edit by hand.
-const VERSION = 'astra-g-86966ddb442b';
+const VERSION = 'astra-g-9c8835ac568c';
 const FILES = [
  "./",
  "./game/",
@@ -8,6 +8,7 @@ const FILES = [
  "game/corps.js",
  "game/faces.js",
  "game/fleets.js",
+ "game/fluffle.js",
  "game/fonts/chakra-petch-latin-500-normal.woff2",
  "game/fonts/chakra-petch-latin-600-normal.woff2",
  "game/fonts/chakra-petch-latin-700-normal.woff2",
@@ -32,6 +33,7 @@ const FILES = [
  "game/sound.js",
  "game/sprites.js",
  "game/stats.js",
+ "game/story.js",
  "game/trade.js",
  "game/version.js",
  "game/worlds.js",

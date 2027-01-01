@@ -40,7 +40,7 @@ export const raw = (m, g, ev) => GOODS[g].base * (makes(m, g) ? .6 : wants(m, g)
 // `f` is how much this port favours you, from -.15 to .16. Being liked pays on what a port wants and saves on what it makes.
 // Both sides of a good move together, so there's never a profit in buying and selling at the same counter.
 const tilt = (m, g, f) => !f ? 1 : f > 0 ? wants(m, g) ? 1 + f : makes(m, g) ? 1 - f : 1 : 0;
-export const ask = (m, g, ev, f = 0) => Math.max(1, Math.round(raw(m, g, ev) * (m.co != null ? 1.06 : 1) * (tilt(m, g, f) || 1 - f))), bid = (m, g, ev, tech, f = 0) => Math.max(0, Math.floor(raw(m, g, ev) * (m.own || tech?.includes('broker') ? .95 : .9) * (tilt(m, g, f) || 1 + f)));
+export const ask = (m, g, ev, f = 0) => Math.max(1, Math.round(raw(m, g, ev) * (m.co != null ? 1.06 : 1) * (tilt(m, g, f) || 1 - f))), bid = (m, g, ev, tech, f = 0) => Math.max(0, Math.floor(raw(m, g, ev) * (m.fl && g === 'food' ? 1.5 : 1) * (m.own || tech?.includes('broker') ? .95 : .9) * (tilt(m, g, f) || 1 + f)));
 export const STAND = ['Stranger', 'Known', 'Regular', 'Valued', 'Favourite'], needs = m => 4 + 2 * (m.std || 0);
 export function please(m) { if (m.own || (m.std || 0) >= 4) return false; m.sg = (m.sg || 0) + 1; if (m.sg < needs(m)) return false; m.sg = 0; m.std = (m.std || 0) + 1; return true; }
 // How much you've made of a system, 0 to 1: your standing at its ports, and how far you've built up your own stations there.

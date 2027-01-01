@@ -19,12 +19,24 @@ The first public version.
 - Every camera move runs on one steady clock and eases in and out, mouse wheel included
 - Tapping a station, gate, signal or ship picks it even when zoomed far out
 - The sky chart shows only points of light until you fly into a constellation
+- Stories: a new kind of mission that sits at the top of the log, with chapters and choices. The first one is Fluffles
+- Finish it and a fluffle of your own comes along. Show it to a pirate or a patrol, and they’ll let you go
+- Ships have short weapon mounts instead of wings, and you can see which weapons they carry. Orbital Combine ships have upright solar panels
+- Police are faction by faction: being wanted by one no longer makes you wanted by all, and the three levels mean different things
+- Red sights on ships that will attack you, as part of the Ship scanner, and range lines colored by how a ship feels about you
+- Engine trails run straight back from every engine
+- Dropping a job says what it costs first, and parcels can be given back
 - Tap a planet to see it up close, turn it by hand, and build a station from there; nearby planets with room now say so
 - Tap your own ship for a close-up with everything it can do right now
 - Crates and wrecks drift in space, and a new Tractor beam technology pulls them in
 - Technology carries over to your next game after a defeat
 - Auto-fight works on any ship you tap, near or far, and drones keep up the attack between turns
 - Drones are smaller and fly real loops around the hull
+- The sky chart is much lighter to draw, and lowers its own sharpness on a slow machine
+- Skills with levels say what the next one adds and what that makes in total
+- Report a problem, in the Menu: one file with the state of the game, to attach to a bug report
+- God mode keeps one test setup of ships, tech and skills, to load into any game
+- Fixed: the planet no longer slides up and down as you go from one to the next
 - News banners sit above the port buttons instead of pushing them around
 - Fixed: nothing was drawn properly near a pirate station, so its fights showed no shots
 - Warp in one press from a mission, a port or the star map, even from a dock or with no moves left
