@@ -42,9 +42,9 @@ It's free, it plays offline, and there are no ads, accounts or tracking.
 | <img src="docs/media/fight.gif" alt="A gunship and its drones trade fire with pirate raiders, and shields flare when hit" width="430"> | <img src="docs/media/star-map.jpg" alt="The star map, with faction colors, war zones and jump range" width="430"> |
 | **Work the market** | **Choose what to become** |
 | <img src="docs/media/trade.jpg" alt="The trading screen at a farm colony" width="430"> | <img src="docs/media/tech.gif" alt="Illustrated constellations of technology and skills. The player flies into one and lights a star" width="430"> |
-
+| **Turn a planet in your hands** | **Meet the five fleets** |
 | <img src="docs/media/planet.jpg" alt="A ringed gas giant up close, with what a station there would make and need" width="430"> | <img src="docs/media/fleet.gif" alt="Flagships of the five factions, turning" width="430"> |
-| Turn any planet by hand, and build there | Every faction flies its own designs |
+
 - **Five factions** with their own ships, ports, gates and opinions of you
 - **Nineteen kinds of job**, from parcels and rescues to escorts, sieges and peace talks
 - **Eight ship classes** in each faction's style, with weapons and shields to fit
