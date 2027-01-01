@@ -35,12 +35,12 @@ const SKY = `${HEAD}in vec2 v;out vec4 o;${NOISE}void main(){vec3 d=sph(v);vec3 
 const NEB = `${HEAD}in vec2 v;out vec4 o;uniform vec3 seed;uniform vec3 A;uniform vec3 B;${NOISE}void main(){vec3 p=vec3(v*2.6,0.)+seed;float w=fb3(p*1.3),f=fbm(p+w*1.6),g=fbm(p*1.7+vec3(4.)+w);float m=smoothstep(.5,.86,f);vec3 c=mix(A,B,smoothstep(.35,.65,g))*m*m*.36;c*=.4+1.2*g;o=vec4(c+vec3(.004,.004,.009),1.);}`;
 
 // ---- per-frame shaders ----
-const PLANET = `${HEAD}in vec2 v;out vec4 o;uniform sampler2D surf;uniform sampler2D sky;uniform vec2 L;uniform float t,rot,tilt,px;uniform int type;uniform vec3 air;uniform vec4 fx;uniform vec3 cc;uniform float seed;
+const PLANET = `${HEAD}in vec2 v;out vec4 o;uniform sampler2D surf;uniform sampler2D sky;uniform vec2 L;uniform float t,rot,tilt,px,lean;uniform int type;uniform vec3 air;uniform vec4 fx;uniform vec3 cc;uniform float seed;
 // fx: x cloud cover, y aurora, z lightning, w city lights
 void main(){vec2 p=v*1.4;float r=length(p);vec3 l=normalize(vec3(L.x,-L.y,.42));float aa=px*1.4;vec2 dir=p/max(r,.001);dir.y=-dir.y;p.y=-p.y;
  float side=dot(vec3(dir,0.),l);vec3 halo=vec3(0);if(r>.985){float k=max(r-1.,0.);halo=air*(exp(-k*17.)*.75+exp(-k*7.)*.2)*smoothstep(-.35,.75,side)*(1.-smoothstep(1.2,1.4,r));}
  if(r>1.+aa){o=vec4(halo,0.);return;}
- float z=sqrt(max(1.-r*r,0.));vec3 n=vec3(p,z);float cs=cos(tilt),sn=sin(tilt);mat2 R=mat2(cs,sn,-sn,cs);vec3 q=vec3(R*n.xy,n.z);vec3 ql=vec3(R*l.xy,l.z);
+ float z=sqrt(max(1.-r*r,0.));vec3 n=vec3(p,z);float cs=cos(tilt),sn=sin(tilt);mat2 R=mat2(cs,sn,-sn,cs);float cl_=cos(lean),sl_=sin(lean);mat3 Q=mat3(1.,0.,0.,0.,cl_,sl_,0.,-sl_,cl_);vec3 q=Q*vec3(R*n.xy,n.z);vec3 ql=Q*vec3(R*l.xy,l.z);vec3 qv=Q*vec3(0.,0.,1.);
  vec2 uv=vec2(atan(q.x,q.z)/6.28318,asin(clamp(q.y,-1.,1.))/3.14159+.5);float R0=rot;vec2 su=uv+vec2(R0,0.);
  if(type==3||type==7){float b=texture(sky,vec2(seed,uv.y)).b-.5;vec2 wv=texture(sky,su*1.7+vec2(t*.004,0.)).gb-.5;su+=vec2(b*t*.012,0.)+wv*vec2(.022,.012);}
  vec4 s=texture(surf,su);vec3 c=s.rgb;float water=(type==1||type==2)?1.-smoothstep(.485,.505,s.a):0.;
@@ -49,7 +49,7 @@ void main(){vec2 p=v*1.4;float r=length(p);vec3 l=normalize(vec3(L.x,-L.y,.42));
  float ndl=dot(q,ql),day=smoothstep(-.12,.32,ndl),dif=max(dot(bn,ql),0.);
  vec2 cu=uv+vec2(rot*1.25+seed+t*.0006,0.);vec2 cw=(texture(sky,uv*1.3+vec2(t*.0011,seed)).gb-.5)*.03;float cl=0.,sh=0.;if(fx.x>.01){cl=texture(sky,cu+cw).r;float e=1.-fx.x;cl=smoothstep(e*.75,e*.75+.42,cl);sh=smoothstep(e*.75,e*.75+.42,texture(sky,cu+cw+vec2(-ql.x,-ql.y)*.012).r);}
  vec3 sun=vec3(1.,.96,.9);vec3 lit=c*sun*(dif*1.35*day+.012);lit*=1.-sh*.45*day;
- if(water>0.){vec3 H=normalize(ql+vec3(0,0,1));float sp=pow(max(dot(q,H),0.),70.)*1.1+pow(max(dot(q,H),0.),9.)*.10;float rip=.75+.5*texture(sky,su*5.+t*.002).g;lit+=water*sp*rip*sun*day*(1.-cl);}
+ if(water>0.){vec3 H=normalize(ql+qv);float sp=pow(max(dot(q,H),0.),70.)*1.1+pow(max(dot(q,H),0.),9.)*.10;float rip=.75+.5*texture(sky,su*5.+t*.002).g;lit+=water*sp*rip*sun*day*(1.-cl);}
  lit=mix(lit,cc*sun*(max(ndl,0.)*1.25+.12*day+.006),cl*.93);
  float night=1.-smoothstep(-.15,.12,ndl);
  if(type==0){float f=texture(sky,su*2.+vec2(t*.003,-t*.002)).g,pu=.72+.4*sin(t*.9+f*22.);float m=smoothstep(.12,.95,s.a);lit+=(vec3(1.,.20,.02)*m+vec3(1.,.62,.12)*m*m*m)*pu*(1.35-.45*day)*(1.-cl*.6);}
@@ -174,7 +174,7 @@ export async function create(canvas, tell = () => { }, kinds = [0, 1, 2, 3, 4, 5
     stars() { const v = use('star'); gl.uniform1f(v.pr, res); gl.drawArrays(gl.POINTS, 0, 420); calls++; },
     nebulaOnly(t) { gl.disable(gl.BLEND); const u = use('bg'); bind(t); gl.uniform1i(u.tex, 0); const s = .75, a = W / H; gl.uniform4f(u.uv, .1, .1, a > 1 ? s : s * a, a > 1 ? s / a : s); strip(); gl.enable(gl.BLEND); },
     backdrop(t, par) { gl.disable(gl.BLEND); const u = use('bg'); bind(t); gl.uniform1i(u.tex, 0); const s = .75, a = W / H; gl.uniform4f(u.uv, .1 + cam[0] * par, .1 - cam[1] * par, a > 1 ? s : s * a, a > 1 ? s / a : s); strip(); gl.enable(gl.BLEND); const v = use('star'); gl.uniform1f(v.pr, res); gl.drawArrays(gl.POINTS, 0, 420); calls++; },
-    planet(p, t, L) { const u = use('planet'), R = p.r; bind(p.tex, 0); bind(sky, 1); gl.uniform1i(u.surf, 0); gl.uniform1i(u.sky, 1); gl.uniform4f(u.box, p.x, p.y, R * 1.4, R * 1.4); gl.uniform2fv(u.L, L); gl.uniform1f(u.t, t); gl.uniform1f(u.rot, (t * p.spin + p.rot0) % 1); gl.uniform1f(u.tilt, p.tilt); gl.uniform1f(u.px, 1 / (R * api.z * res)); gl.uniform1i(u.type, p.type); gl.uniform3fv(u.air, p.air); gl.uniform4fv(u.fx, p.fx); gl.uniform3fv(u.cc, p.cc); gl.uniform1f(u.seed, p.s1); strip(); },
+    planet(p, t, L) { const u = use('planet'), R = p.r; bind(p.tex, 0); bind(sky, 1); gl.uniform1i(u.surf, 0); gl.uniform1i(u.sky, 1); gl.uniform4f(u.box, p.x, p.y, R * 1.4, R * 1.4); gl.uniform2fv(u.L, L); gl.uniform1f(u.t, t); gl.uniform1f(u.rot, (t * p.spin + p.rot0 + (p.turn || 0)) % 1); gl.uniform1f(u.lean, p.lean || 0); gl.uniform1f(u.tilt, p.tilt); gl.uniform1f(u.px, 1 / (R * api.z * res)); gl.uniform1i(u.type, p.type); gl.uniform3fv(u.air, p.air); gl.uniform4fv(u.fx, p.fx); gl.uniform3fv(u.cc, p.cc); gl.uniform1f(u.seed, p.s1); strip(); },
     ring(p, L, front) { const u = use('ring'), R = p.r * 2.3; bind(sky); gl.uniform1i(u.sky, 0); gl.uniform4f(u.box, p.x, p.y, R, R); gl.uniform2fv(u.L, L); gl.uniform1f(u.tilt, p.ring.tilt); gl.uniform1f(u.sq, p.ring.sq); gl.uniform1f(u.front, front); gl.uniform1f(u.seed, p.s1); gl.uniform3fv(u.A, p.ring.a); gl.uniform3fv(u.B, p.ring.b); strip(); },
     sun(x, y, r, t, a, b) { const u = use('sun'); bind(sky); gl.uniform1i(u.sky, 0); gl.uniform4f(u.box, x, y, r * 3.4, r * 3.4); gl.uniform1f(u.t, t); gl.uniform3fv(u.A, a); gl.uniform3fv(u.B, b); strip(); },
     // q is the width of the ship's picture on the board, w how far the glow reaches from its edge

@@ -19,6 +19,14 @@ The first public version.
 - Every camera move runs on one steady clock and eases in and out, mouse wheel included
 - Tapping a station, gate, signal or ship picks it even when zoomed far out
 - The sky chart shows only points of light until you fly into a constellation
+- Tap a planet to see it up close, turn it by hand, and build a station from there; nearby planets with room now say so
+- Tap your own ship for a close-up with everything it can do right now
+- Crates and wrecks drift in space, and a new Tractor beam technology pulls them in
+- Technology carries over to your next game after a defeat
+- Auto-fight works on any ship you tap, near or far, and drones keep up the attack between turns
+- Drones are smaller and fly real loops around the hull
+- News banners sit above the port buttons instead of pushing them around
+- Fixed: nothing was drawn properly near a pirate station, so its fights showed no shots
 - Warp in one press from a mission, a port or the star map, even from a dock or with no moves left
 - Fewer clicks: ports open when you arrive, Fly on skips ahead, Go takes you to any star, and jobs set your course
 - Fuller shelves at every port, and a Fill hold button
