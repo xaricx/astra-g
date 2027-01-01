@@ -37,6 +37,9 @@ The first public version.
 - Report a problem, in the Menu: one file with the state of the game, to attach to a bug report
 - God mode keeps one test setup of ships, tech and skills, to load into any game
 - Fixed: the planet no longer slides up and down as you go from one to the next
+- Docking up close: ships shrink to almost nothing beside a port, some ports reach out with an arm and take hold, others have a small lit pad, and the camera goes in until the station fills the view
+- No grid lines where a planet or the sun blocks the way
+- The web version checks its own server for a newer build every ten minutes, and offers to reload
 - News banners sit above the port buttons instead of pushing them around
 - Fixed: nothing was drawn properly near a pirate station, so its fights showed no shots
 - Warp in one press from a mission, a port or the star map, even from a dock or with no moves left

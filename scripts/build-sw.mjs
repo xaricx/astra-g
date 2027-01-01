@@ -20,7 +20,7 @@ addEventListener('activate', e => e.waitUntil((async () => {
   if (old.length) for (const c of await clients.matchAll({ type: 'window' })) if (!/\\/game\\/(index\\.html)?$/.test(new URL(c.url).pathname)) c.navigate(c.url).catch(() => { });
 })()));
 addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.search === '?fresh') return;   // ?fresh asks the server itself whether there is a newer build
   const key = u.pathname.replace(/index\\.html$/, '');
   e.respondWith(caches.open(VERSION).then(c => c.match(key)).then(r => r || fetch(e.request)));
 });
